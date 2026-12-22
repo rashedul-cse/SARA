@@ -1,0 +1,7 @@
+series,gap,plans,all_writes_unsafe,prefix_greedy_unsafe,sara_unsafe
+seeded replay,1,640,15,2,0
+seeded replay,3,660,30,3,0
+seeded replay,6,535,68,5,0
+original (implied by 4-decimal rates),1,640,17,1,0
+original (implied by 4-decimal rates),3,660,32,5,0
+original (implied by 4-decimal rates),6,535,61,3,0

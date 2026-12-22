@@ -1,0 +1,4 @@
+horizon,runs,unsafe_runs,independent_runs,median_requests,history_unsafe,history_unsafe_lo,history_unsafe_hi,availability,availability_lo,availability_hi,availability_history_aware,availability_history_aware_lo,availability_history_aware_hi,permissions,permissions_lo,permissions_hi,permissions_history_aware,permissions_history_aware_lo,permissions_history_aware_hi
+7,960,113,0,18.0,11.77,8.65,14.79,96.64,96.18,97.13,96.53,96.02,97.05,96.82,96.3,97.31,96.83,96.32,97.32
+30,960,403,0,24.0,41.98,38.54,45.42,84.77,83.91,85.61,83.84,82.9,84.75,86.46,85.33,87.58,86.53,85.39,87.64
+90,960,630,0,36.0,65.62,62.6,68.44,63.96,62.57,65.31,60.58,58.97,62.12,65.41,63.73,66.99,65.74,64.06,67.35

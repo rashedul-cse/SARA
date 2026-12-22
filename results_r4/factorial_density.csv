@@ -1,0 +1,13 @@
+objective,quartile,cases,density_lo,density_hi,win_rate,mean_rel_gain_pct
+objects,Q1,659,0.025,0.069,3.19,0.093
+objects,Q2,659,0.069,0.1,5.31,0.219
+objects,Q3,658,0.1,0.167,10.49,0.464
+objects,Q4,659,0.167,0.482,6.98,0.2
+permissions,Q1,659,0.025,0.069,1.52,0.058
+permissions,Q2,659,0.069,0.1,1.82,0.129
+permissions,Q3,658,0.1,0.167,2.58,0.355
+permissions,Q4,659,0.167,0.482,5.31,1.108
+services,Q1,659,0.025,0.069,0.46,0.016
+services,Q2,659,0.069,0.1,0.61,0.011
+services,Q3,658,0.1,0.167,1.06,0.149
+services,Q4,659,0.167,0.482,0.76,0.041

@@ -1,0 +1,7 @@
+family,objective,cases,atom_differs,atom_max,own_differs,own_max,fixed_differs,same_plan,redundant_share,median_cells
+verb,cell,960,947,9.78,0,0.0,0,960,15.35,525.0
+verb,raw,960,947,9.78,0,0.0,0,956,15.35,525.0
+resource,cell,960,937,6.16,936,1.63,0,960,22.72,585.0
+resource,raw,960,937,6.16,936,1.63,0,960,22.72,585.0
+group,cell,960,948,9.52,948,7.85,0,960,21.26,738.0
+group,raw,960,948,9.52,948,7.85,0,960,21.26,738.0

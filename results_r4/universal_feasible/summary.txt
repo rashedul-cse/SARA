@@ -1,0 +1,19 @@
+seed 0
+seed 10
+seed 20
+seed 30
+seed 40
+seed 50
+bundle sizes Counter({2: 1444, 4: 24, 3: 22, 5: 10})
+objects 960 610 60
+totals [22138, 18785, 18785, 18792, 7, 7]
+gain 7 6 1 Counter({'roles_lost': 6, 'random_50': 1})
+aware_gain 7 6 1 Counter({'roles_lost': 6, 'random_50': 1})
+permissions 960 610 60
+totals [498192, 431649, 435186, 435630, 3981, 444]
+gain 87 25 111 Counter({'random_50': 42, 'total_loss': 22, 'corrupt_25': 19, 'random_25': 4})
+aware_gain 12 7 75 Counter({'total_loss': 7, 'random_50': 5})
+services 960 610 60
+totals [16609, 13271, 13468, 13468, 197, 0]
+gain 172 45 4 Counter({'random_50': 86, 'total_loss': 45, 'corrupt_25': 24, 'random_25': 17})
+aware_gain 0 0 0 Counter()

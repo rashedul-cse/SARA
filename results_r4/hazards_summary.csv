@@ -1,0 +1,7 @@
+series,horizon,runs,runs_with_deletes,hazard_runs,mean_requests
+loss,7,960,38,0,0.0
+loss,30,960,123,0,0.0
+loss,90,960,175,0,0.0
+rollback,7,60,11,2,0.45
+rollback,30,60,47,20,7.8
+rollback,90,60,58,47,27.85

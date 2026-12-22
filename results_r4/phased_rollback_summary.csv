@@ -1,0 +1,13 @@
+horizon,method,cases,requested,reverted,reverted_pct,ops,deletes,cases_with_deletes,interrupted_atoms,cases_interrupted,restored_after,unsafe,median_plan_ms
+7,phased,60,116,101,87.07,112,11,11,0,0,0,0,1.687
+7,prefix_greedy,60,116,95,81.9,95,0,0,0,0,0,1,0.542
+7,sara_update,60,116,94,81.03,94,0,0,0,0,0,0,0.404
+7,sara_update_model,60,116,98,84.48,98,0,0,0,0,0,0,0.361
+30,phased,60,417,348,83.45,425,77,47,51,9,51,0,1.847
+30,prefix_greedy,60,417,292,70.02,292,0,0,0,0,0,6,1.947
+30,sara_update,60,417,286,68.59,286,0,0,0,0,0,0,0.476
+30,sara_update_model,60,417,307,73.62,307,0,0,0,0,0,0,0.454
+90,phased,60,912,703,77.08,925,222,58,318,32,318,0,1.995
+90,prefix_greedy,60,912,544,59.65,544,0,0,0,0,0,20,4.176
+90,sara_update,60,912,521,57.13,521,0,0,0,0,0,0,0.627
+90,sara_update_model,60,912,564,61.84,564,0,0,0,0,0,0,0.614

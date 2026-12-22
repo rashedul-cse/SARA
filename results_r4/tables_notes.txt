@@ -1,0 +1,14 @@
+7 0.5 base: runs 960, runs with a flagged roleRef change 0, flagged roleRef changes 0
+30 0.25 base: runs 480, runs with a flagged roleRef change 5, flagged roleRef changes 5
+30 0.5 base: runs 960, runs with a flagged roleRef change 27, flagged roleRef changes 27
+30 0.5 high_subject: runs 480, runs with a flagged roleRef change 3, flagged roleRef changes 3
+30 0.5 low_subject: runs 480, runs with a flagged roleRef change 17, flagged roleRef changes 19
+30 1.0 base: runs 480, runs with a flagged roleRef change 18, flagged roleRef changes 18
+90 0.5 base: runs 960, runs with a flagged roleRef change 45, flagged roleRef changes 51
+velero update 7 0.5 base: failed in-place writes total 51 in 51 runs
+velero update 30 0.25 base: failed in-place writes total 82 in 74 runs
+velero update 30 0.5 base: failed in-place writes total 397 in 316 runs
+velero update 30 0.5 high_subject: failed in-place writes total 109 in 92 runs
+velero update 30 0.5 low_subject: failed in-place writes total 336 in 218 runs
+velero update 30 1.0 base: failed in-place writes total 388 in 264 runs
+velero update 90 0.5 base: failed in-place writes total 1031 in 580 runs

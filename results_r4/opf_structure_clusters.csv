@@ -1,0 +1,12 @@
+cluster,pairs,pairs_with_changes,changed_roles,changed_bindings,changed_groups,subject_changes,pairs_with_binding_role_chain,pairs_with_group_chain,pairs_with_conflict,pairs_with_forbidden,pairs_with_emergent_mixture,rollback_plans,prefix_greedy_unsafe
+emea__balrog,26,26,0,3,385,3,0,3,0,3,3,130,0
+emea__demo,53,52,6,3,560,3,0,3,0,3,3,260,0
+emea__jerry,20,19,6,0,74,0,0,0,0,0,0,95,0
+emea__morty,14,14,0,0,242,0,0,0,0,2,2,70,0
+emea__rick,29,28,0,7,536,7,0,7,0,0,0,140,0
+moc__curator,65,24,6,0,18,0,0,0,0,0,2,120,0
+moc__infra,65,61,12,52,850,52,0,20,0,3,7,305,0
+moc__smaug,56,55,13,33,730,33,7,12,0,18,19,275,10
+moc__zero,14,10,0,7,230,7,0,4,0,0,7,50,0
+osc__osc-cl1,56,47,6,0,102,0,0,0,0,9,9,235,0
+osc__osc-cl2,38,31,6,0,49,0,0,0,0,0,0,155,0

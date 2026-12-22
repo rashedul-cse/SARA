@@ -1,0 +1,2080 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf06-loss.acme-operator
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+rules:
+- apiGroups:
+  - route.openshift.io
+  resources:
+  - routes
+  verbs:
+  - create
+  - get
+  - list
+  - watch
+  - update
+  - patch
+  - delete
+  - deletecollection
+- apiGroups:
+  - route.openshift.io
+  resources:
+  - routes/custom-host
+  verbs:
+  - create
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  - services
+  - secrets
+  verbs:
+  - create
+  - get
+  - list
+  - watch
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ''
+  resources:
+  - events
+  verbs:
+  - create
+  - update
+  - patch
+- apiGroups:
+  - ''
+  resources:
+  - limitranges
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apps
+  resources:
+  - replicasets
+  verbs:
+  - create
+  - get
+  - list
+  - watch
+  - update
+  - patch
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf06-loss.apirequest-count-read-cr
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+rules:
+- apiGroups:
+  - apiserver.openshift.io
+  resources:
+  - apirequestcounts
+  verbs:
+  - get
+  - watch
+  - list
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf06-loss.events-aggregate-to-edit
+  labels:
+    sara.test/opf06-loss-rbac.authorization.k8s.io-aggregate-to-edit: 'true'
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - events
+  verbs:
+  - create
+  - delete
+  - deletecollection
+  - patch
+  - update
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf06-loss.klusterletaddonconfig-editor
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+rules:
+- apiGroups:
+  - agent.open-cluster-management.io/v1
+  resources:
+  - klusterletaddonconfigs
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf06-loss.service-catalog-k8s-plugin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  - services
+  - configmaps
+  - limitranges
+  verbs:
+  - get
+  - watch
+  - list
+- apiGroups:
+  - metrics.k8s.io
+  resources:
+  - pods
+  verbs:
+  - get
+  - watch
+  - list
+- apiGroups:
+  - apps
+  resources:
+  - daemonsets
+  - deployments
+  - replicasets
+  - statefulsets
+  verbs:
+  - get
+  - watch
+  - list
+- apiGroups:
+  - autoscaling
+  resources:
+  - horizontalpodautoscalers
+  verbs:
+  - get
+  - watch
+  - list
+- apiGroups:
+  - networking.k8s.io
+  resources:
+  - ingresses
+  verbs:
+  - get
+  - watch
+  - list
+- apiGroups:
+  - batch
+  resources:
+  - jobs
+  - cronjobs
+  verbs:
+  - get
+  - watch
+  - list
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf06-loss.service-catalog-k8s-plugin-acm
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+rules:
+- apiGroups:
+  - cluster.open-cluster-management.io
+  resources:
+  - managedclusters
+  verbs:
+  - get
+  - watch
+  - list
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-loss.acme-operator
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opf06-loss.acme-operator
+subjects:
+- kind: ServiceAccount
+  name: openshift-acme
+  namespace: opf06-loss-acme-operator
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-loss.apirequest-count-read-crb
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opf06-loss.apirequest-count-read-cr
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.sre
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-loss.cluster-admins-rb
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.cluster-admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.cluster-admins
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-loss.eso-tokenreview
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.system:auth-delegator
+subjects:
+- kind: ServiceAccount
+  name: eso-vault-auth
+  namespace: opf06-loss-external-secrets-operator
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-loss.k8s-annotations-exporter
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.cluster-reader
+subjects:
+- kind: ServiceAccount
+  name: k8s-annotations-exporter
+  namespace: opf06-loss-opf-monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-loss.klusterletaddonconfig-editor
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opf06-loss.klusterletaddonconfig-editor
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.octo-ushift-dev
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.osc-admins
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.drvbw
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-loss.open-cluster-management:admin:osc-cl1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.open-cluster-management:admin:osc-cl1
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.osc-admins
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-loss.open-cluster-management:managedclusterset:admin:drvbw
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.open-cluster-management:managedclusterset:admin:drvbw
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.drvbw
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-loss.open-cluster-management:managedclusterset:admin:octo-ushift-dev
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.open-cluster-management:managedclusterset:admin:octo-ushift-dev
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.octo-ushift-dev
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-loss.open-cluster-management:managedclusterset:admin:osc
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.open-cluster-management:managedclusterset:admin:osc
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.osc-admins
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-loss.opf-monitoring-grafana-cluster-view
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.cluster-monitoring-view
+subjects:
+- kind: ServiceAccount
+  name: grafana-serviceaccount
+  namespace: opf06-loss-opf-monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-loss.opf-vault-server-binding
+  labels:
+    sara.test/opf06-loss-app.kubernetes.io-instance: opf
+    sara.test/opf06-loss-app.kubernetes.io-managed-by: Helm
+    sara.test/opf06-loss-app.kubernetes.io-name: vault
+    sara.test/opf06-loss-helm.sh-chart: vault-0.18.0
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.system:auth-delegator
+subjects:
+- kind: ServiceAccount
+  name: opf-vault
+  namespace: opf06-loss-vault
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-loss.self-provisioners
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.self-provisioner
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.octo-ushift-dev
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.osc-admins
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.drvbw
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-loss.service-catalog-k8s-plugin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opf06-loss.service-catalog-k8s-plugin
+subjects:
+- kind: ServiceAccount
+  name: service-catalog-k8s-plugin
+  namespace: opf06-loss-service-catalog-k8s-plugin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-loss.service-catalog-k8s-plugin-acm
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opf06-loss.service-catalog-k8s-plugin-acm
+subjects:
+- kind: ServiceAccount
+  name: service-catalog-k8s-plugin
+  namespace: opf06-loss-service-catalog-k8s-plugin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-loss.sre
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.cluster-reader
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.sre
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.ocp-pipelines-sre
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.adoptium
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.tellison
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.ai-services
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.Jooho
+- opf06-loss.anishasthana
+- opf06-loss.gmfrasca
+- opf06-loss.jooho
+- opf06-loss.rimolive
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.ai4cloudops
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.mtoslalibu
+- opf06-loss.syedmohdqasim
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.aiops-tools-workshop-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.HumairAK
+- opf06-loss.aakankshaduggal
+- opf06-loss.cdolfi
+- opf06-loss.oindrillac
+- opf06-loss.suppathak
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.apicurio
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.EricWittmann
+- opf06-loss.andreaTP
+- opf06-loss.carlesarnal
+- opf06-loss.ericwittmann
+- opf06-loss.jsenko
+- opf06-loss.paoloantinori
+- opf06-loss.riprasad
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.argocd-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.4n4nd
+- opf06-loss.Gregory-Pereira
+- opf06-loss.HumairAK
+- opf06-loss.SamoKopecky
+- opf06-loss.anishasthana
+- opf06-loss.durandom
+- opf06-loss.dystewart
+- opf06-loss.gregory-pereira
+- opf06-loss.harshad16
+- opf06-loss.humairak
+- opf06-loss.larsks
+- opf06-loss.naved001
+- opf06-loss.tumido
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.argocd-readonly
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.GeoEducator
+- opf06-loss.Gkrumbach07
+- opf06-loss.JaimeMagiera
+- opf06-loss.LorbusChris
+- opf06-loss.aleskandro
+- opf06-loss.bdlink
+- opf06-loss.binnes
+- opf06-loss.cgwalters
+- opf06-loss.cheesesashimi
+- opf06-loss.dmueller2001
+- opf06-loss.gkrumbach07
+- opf06-loss.larsks
+- opf06-loss.lmzuccarelli
+- opf06-loss.margarethaley
+- opf06-loss.naved001
+- opf06-loss.ravitejamanepalli
+- opf06-loss.rbo
+- opf06-loss.sandrobonazzola
+- opf06-loss.sherine-k
+- opf06-loss.travier
+- opf06-loss.vrutkovs
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.b4mad
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.Alex-exe-dev
+- opf06-loss.durandom
+- opf06-loss.goern
+- opf06-loss.ppatierno
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.boatroackers
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.husky-parul
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.boston-university-redhat
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.anlianni
+- opf06-loss.computate
+- opf06-loss.salomonw
+- opf06-loss.yqchenn
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.bu-cs-book-dev
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.abirami-dhayalan
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.ccx
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.Sergey1011010
+- opf06-loss.natiiix
+- opf06-loss.rluders
+- opf06-loss.sergey1011010
+- opf06-loss.tremes
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.chi-rhug
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.preska
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.chris-project
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.bretmullinix
+- opf06-loss.ejsa13
+- opf06-loss.jennydaman
+- opf06-loss.mairin
+- opf06-loss.rudolphpienaar
+- opf06-loss.veniceofcode
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.cluster-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.4n4nd
+- opf06-loss.Gregory-Pereira
+- opf06-loss.HumairAK
+- opf06-loss.KevinFCormier
+- opf06-loss.cdoan1
+- opf06-loss.durandom
+- opf06-loss.dystewart
+- opf06-loss.gregory-pereira
+- opf06-loss.harshad16
+- opf06-loss.humairak
+- opf06-loss.kevinfcormier
+- opf06-loss.larsks
+- opf06-loss.naved001
+- opf06-loss.rob-baron
+- opf06-loss.tumido
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.cnv-testing
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.dankenigsberg
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.codait-advo
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.ptitzler
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.copilot-ops
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.RobotSail
+- opf06-loss.cooktheryan
+- opf06-loss.djach7
+- opf06-loss.guymguym
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.curator
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.AvRajath
+- opf06-loss.ajinkyababar
+- opf06-loss.avrajath
+- opf06-loss.gagansk
+- opf06-loss.leihchen
+- opf06-loss.matankb
+- opf06-loss.skanthed
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.data-science
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.MichaelClifford
+- opf06-loss.SankBad
+- opf06-loss.Shreyanand
+- opf06-loss.aakankshaduggal
+- opf06-loss.antter
+- opf06-loss.chauhankaranraj
+- opf06-loss.codificat
+- opf06-loss.durandom
+- opf06-loss.goern
+- opf06-loss.michaelclifford
+- opf06-loss.oindrillac
+- opf06-loss.pacospace
+- opf06-loss.sankbad
+- opf06-loss.schwesig
+- opf06-loss.shreyanand
+- opf06-loss.suppathak
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.debezium
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.gunnarmorling
+- opf06-loss.indraraj
+- opf06-loss.mdrillin
+- opf06-loss.rk3rn3r
+- opf06-loss.uidoyen
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.demolab_team
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.veniceofcode
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.drvbw
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.rh-tmichels
+- opf06-loss.tgau
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.eldritch-team13
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.EldritchJS
+- opf06-loss.eldritchjs
+- opf06-loss.wjs3
+- opf06-loss.wtheisen
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.emea-sa
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.mamurak
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.enterprise-neurosystem
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.erikerlandson
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.esi-project
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.DanNiESh
+- opf06-loss.betaredex
+- opf06-loss.danniesh
+- opf06-loss.larsks
+- opf06-loss.ljmcgann
+- opf06-loss.naved001
+- opf06-loss.tzumainn
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.fde
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.Gkrumbach07
+- opf06-loss.gkrumbach07
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.fedora
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.mattdm
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.fybrik
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.Mohammad-nassar10
+- opf06-loss.eletonia
+- opf06-loss.flora177
+- opf06-loss.michaelfactor
+- opf06-loss.revit13
+- opf06-loss.roee88
+- opf06-loss.ronenkat
+- opf06-loss.roytman
+- opf06-loss.shlomitk1
+- opf06-loss.simanadler
+- opf06-loss.tomersolomon1
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.gingersnap
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.dpanshug
+- opf06-loss.fax4ever
+- opf06-loss.jabolina
+- opf06-loss.karesti
+- opf06-loss.pminz
+- opf06-loss.pruivo
+- opf06-loss.rigazilla
+- opf06-loss.ryanemerson
+- opf06-loss.tristantarrant
+- opf06-loss.wburns
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.grafana-editor
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.SuJingyu111
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.grafana-viewer
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.riekrh
+- opf06-loss.roastdeer
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.highlander
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.guimou
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.jetsons
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.3rikas
+- opf06-loss.jokvar
+- opf06-loss.theoem
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.kaoto
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.Delawen
+- opf06-loss.kahboom
+- opf06-loss.lhein
+- opf06-loss.mmelko
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.kepler-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.caldeirav
+- opf06-loss.husky-parul
+- opf06-loss.rootfs
+- opf06-loss.sallyom
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.klusterletaddonconfig-editors
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.oglok
+- opf06-loss.redmikhail
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.kruize
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.chandrams
+- opf06-loss.dinogun
+- opf06-loss.khansaad
+- opf06-loss.kusumachalasani
+- opf06-loss.rbadagandi
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.lab-cicd
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.acidonper
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.logs-insights
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.yrobla
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.manageiq
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.Fryguy
+- opf06-loss.agrare
+- opf06-loss.bdunne
+- opf06-loss.chessbyte
+- opf06-loss.fryguy
+- opf06-loss.jrafanie
+- opf06-loss.kbrock
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.multinode-demo
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.heyselbi
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.mwperf
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.barreiro
+- opf06-loss.jesperpedersen
+- opf06-loss.johnaohara
+- opf06-loss.rvansa
+- opf06-loss.stalep
+- opf06-loss.whitingjr
+- opf06-loss.willr3
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.neu-students
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.TheGreymanShow
+- opf06-loss.apoorvam
+- opf06-loss.laxmisravyarudraraju
+- opf06-loss.sindhuvahinis
+- opf06-loss.slntpts
+- opf06-loss.thegreymanshow
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.ocp-pipelines-sre
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.vdemeester
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.octo-et-platform
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.RobotSail
+- opf06-loss.cooktheryan
+- opf06-loss.djach7
+- opf06-loss.guymguym
+- opf06-loss.jsawaya
+- opf06-loss.sallyom
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.octo-et-security
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.lukehinds
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.octo-otel-dev
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.husky-parul
+- opf06-loss.mubariskhan96
+- opf06-loss.sallyom
+- opf06-loss.screeley44
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.octo-training-model
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.MichaelClifford
+- opf06-loss.TreeinRandomForest
+- opf06-loss.codificat
+- opf06-loss.cooktheryan
+- opf06-loss.jimcadden
+- opf06-loss.michaelclifford
+- opf06-loss.mpeters
+- opf06-loss.oglok
+- opf06-loss.screeley44
+- opf06-loss.treeinrandomforest
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.octo-ushift-dev
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.MichaelClifford
+- opf06-loss.TreeinRandomForest
+- opf06-loss.codificat
+- opf06-loss.cooktheryan
+- opf06-loss.fzdarsky
+- opf06-loss.jimcadden
+- opf06-loss.michaelclifford
+- opf06-loss.oglok
+- opf06-loss.screeley44
+- opf06-loss.treeinrandomforest
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.odh-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.HumairAK
+- opf06-loss.LaVLaS
+- opf06-loss.accorvin
+- opf06-loss.anishasthana
+- opf06-loss.codificat
+- opf06-loss.crobby
+- opf06-loss.hemajv
+- opf06-loss.humairak
+- opf06-loss.lavlas
+- opf06-loss.rimolive
+- opf06-loss.tumido
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.okd-team
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.LorbusChris
+- opf06-loss.aleskandro
+- opf06-loss.cgwalters
+- opf06-loss.cheesesashimi
+- opf06-loss.dmueller2001
+- opf06-loss.lmzuccarelli
+- opf06-loss.sandrobonazzola
+- opf06-loss.sherine-k
+- opf06-loss.travier
+- opf06-loss.vrutkovs
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.okd-wg
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.GeoEducator
+- opf06-loss.JaimeMagiera
+- opf06-loss.LorbusChris
+- opf06-loss.aleskandro
+- opf06-loss.bdlink
+- opf06-loss.binnes
+- opf06-loss.cgwalters
+- opf06-loss.cheesesashimi
+- opf06-loss.dmueller2001
+- opf06-loss.lmzuccarelli
+- opf06-loss.sandrobonazzola
+- opf06-loss.sherine-k
+- opf06-loss.travier
+- opf06-loss.vrutkovs
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.open-aiops
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.davidohana
+- opf06-loss.drbwa
+- opf06-loss.eranra
+- opf06-loss.ronensc
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.4n4nd
+- opf06-loss.HumairAK
+- opf06-loss.SamoKopecky
+- opf06-loss.accorvin
+- opf06-loss.anishasthana
+- opf06-loss.codificat
+- opf06-loss.durandom
+- opf06-loss.goern
+- opf06-loss.harshad16
+- opf06-loss.hemajv
+- opf06-loss.humairak
+- opf06-loss.ipolonsk
+- opf06-loss.martinpovolny
+- opf06-loss.maulikjs
+- opf06-loss.mimotej
+- opf06-loss.pacospace
+- opf06-loss.schwesig
+- opf06-loss.tumido
+- opf06-loss.vpavlin
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.opf-alerting
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.mubariskhan96
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.osc
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.Gregory-Pereira
+- opf06-loss.HumairAK
+- opf06-loss.caldeirav
+- opf06-loss.erikerlandson
+- opf06-loss.guimou
+- opf06-loss.humairak
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.osc-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.HumairAK
+- opf06-loss.MightyNerdEric
+- opf06-loss.erikerlandson
+- opf06-loss.humairak
+- opf06-loss.redmikhail
+- opf06-loss.rynofinn
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.peribolos-as-a-service
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.durandom
+- opf06-loss.harshad16
+- opf06-loss.tumido
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.prometheus-ai
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.AdiY10
+- opf06-loss.Ofir-Shechtman
+- opf06-loss.adiy10
+- opf06-loss.benlugasi
+- opf06-loss.guyelf
+- opf06-loss.moradnir
+- opf06-loss.ofir-shechtman
+- opf06-loss.raz-mon
+- opf06-loss.sirandreww
+- opf06-loss.teresafarah
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.prometheus-anomaly-detector
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.4n4nd
+- opf06-loss.hemajv
+- opf06-loss.nb-qbits
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.psse-research
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.jeremychoi
+- opf06-loss.jpweiser
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.pulp
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.chambridge
+- opf06-loss.fao89
+- opf06-loss.gerrod3
+- opf06-loss.mikedep333
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.quarkus
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.gastaldi
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.ray
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.erikerlandson
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.ray-bu
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.Oscarzhangzxj
+- opf06-loss.hmyi
+- opf06-loss.mosayyebzadeh
+- opf06-loss.mtoslalibu
+- opf06-loss.saadullah01
+- opf06-loss.sumatra-dhimoyee
+- opf06-loss.syedmohdqasim
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.redhat-cto-team
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.fabrizio8
+- opf06-loss.hpdempsey
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.redhat-impact
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.metaversed
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.rekor
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.bobcallaway
+- opf06-loss.font
+- opf06-loss.lukehinds
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.rh-curator-eval
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.tzumainn
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.rh-dus
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.DanielFroehlich
+- opf06-loss.danielfroehlich
+- opf06-loss.joschro
+- opf06-loss.koep
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.sa-dach
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.rbo
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.scsaol
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.SuJingyu111
+- opf06-loss.jliagouris
+- opf06-loss.pechora
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.sdap-mslsp
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.ngachung
+- opf06-loss.tloubrieu-jpl
+- opf06-loss.wphyojpl
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.seldon-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.suppathak
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.seraph
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.SamoKopecky
+- opf06-loss.mimotej
+- opf06-loss.samokepecky
+- opf06-loss.schwesig
+- opf06-loss.tumido
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.sigstore
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.lukehinds
+- opf06-loss.mbestavros
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.sostrades
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.sostrades-cedricq-garrido
+- opf06-loss.sostrades-dpeltre
+- opf06-loss.sostrades-mariemorere
+- opf06-loss.sostrades-matthieu-meaux
+- opf06-loss.sostrades-pjbarjhoux
+- opf06-loss.sostrades-radouanbouadel
+- opf06-loss.sostrades-tchevalier
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.sre
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.4n4nd
+- opf06-loss.DanNiESh
+- opf06-loss.Gregory-Pereira
+- opf06-loss.HumairAK
+- opf06-loss.SamoKopecky
+- opf06-loss.bryanmontalvan
+- opf06-loss.carlosGimeno
+- opf06-loss.carlosgimeno
+- opf06-loss.cooktheryan
+- opf06-loss.daniesh
+- opf06-loss.durandom
+- opf06-loss.dystewart
+- opf06-loss.fridex
+- opf06-loss.gregory-pereira
+- opf06-loss.harshad16
+- opf06-loss.humairak
+- opf06-loss.jacobarcarola
+- opf06-loss.margarethaley
+- opf06-loss.mimotej
+- opf06-loss.mubariskhan96
+- opf06-loss.ravitejamanepalli
+- opf06-loss.rbo
+- opf06-loss.schwesig
+- opf06-loss.suppathak
+- opf06-loss.tumido
+- opf06-loss.tzumainn
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.stackrox-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.traytorous
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.superset-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.suppathak
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.superset-user
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.Shreyanand
+- opf06-loss.aakankshaduggal
+- opf06-loss.antter
+- opf06-loss.chauhankaranraj
+- opf06-loss.codificat
+- opf06-loss.gagansk
+- opf06-loss.leihchen
+- opf06-loss.oindrillac
+- opf06-loss.schwesig
+- opf06-loss.shreyanand
+- opf06-loss.skanthed
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.team-pixel
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.Kounex
+- opf06-loss.PixelJonas
+- opf06-loss.kounex
+- opf06-loss.marcoklaassen
+- opf06-loss.pixeljonas
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.thoth
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.Gkrumbach07
+- opf06-loss.Gregory-Pereira
+- opf06-loss.KPostOffice
+- opf06-loss.VannTen
+- opf06-loss.codificat
+- opf06-loss.gkrumbach07
+- opf06-loss.goern
+- opf06-loss.gregory-pereira
+- opf06-loss.harshad16
+- opf06-loss.kpostoffice
+- opf06-loss.mayaCostantini
+- opf06-loss.mayacostantini
+- opf06-loss.xtuchyna
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.thoth-devops
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.Gregory-Pereira
+- opf06-loss.KPostOffice
+- opf06-loss.VannTen
+- opf06-loss.codificat
+- opf06-loss.goern
+- opf06-loss.gregory-pereira
+- opf06-loss.harshad16
+- opf06-loss.kpostoffice
+- opf06-loss.mayaCostantini
+- opf06-loss.mayacostantini
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.tremor-demo
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.GaryPWhite
+- opf06-loss.darach
+- opf06-loss.drowe
+- opf06-loss.garypwhite
+- opf06-loss.hgies
+- opf06-loss.jdhtml
+- opf06-loss.lelia
+- opf06-loss.mfelsche
+- opf06-loss.natalisucks
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.ttm-as-a-service
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.Gkrumbach07
+- opf06-loss.KPostOffice
+- opf06-loss.goern
+- opf06-loss.harshad16
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.uky-redhat
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.phpHavok
+- opf06-loss.phphavok
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.varangian
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.KPostOffice
+- opf06-loss.kpostoffice
+- opf06-loss.sahilsuneja1
+- opf06-loss.saurabhpujar
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.wildfly
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.jmesnil
+- opf06-loss.kabir
+- opf06-loss.maeste
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-loss.workshops
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+users:
+- opf06-loss.harshad16
+- opf06-loss.martinpovolny
+- opf06-loss.pacospace
+- opf06-loss.tumido
+- opf06-loss.vpavlin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+  namespace: opf06-loss-opf-monitoring
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  - endpoints
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+  namespace: opf06-loss-acm
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+  namespace: opf06-loss-acme-operator
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+  namespace: opf06-loss-external-secrets-operator
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+  namespace: opf06-loss-idp-auth-primary
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+  namespace: opf06-loss-idp-mgmt-config
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+  namespace: opf06-loss-open-cluster-management-observability
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+  namespace: opf06-loss-openshift-cnv
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+  namespace: opf06-loss-openshift-logging
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+  namespace: opf06-loss-openshift-storage
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+  namespace: opf06-loss-opf-alertreceiver
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-odh
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+  namespace: opf06-loss-opf-monitoring
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.odh-admin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+  namespace: opf06-loss-opf-monitoring
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-view-data-science
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+  namespace: opf06-loss-opf-monitoring
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.view
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.data-science
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+  namespace: opf06-loss-opf-monitoring
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prometheus-monitoring
+subjects:
+- kind: ServiceAccount
+  name: prometheus-k8s
+  namespace: opf06-loss-opf-monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+  namespace: opf06-loss-service-catalog-k8s-plugin
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-loss
+  namespace: opf06-loss-vault
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-loss.operate-first

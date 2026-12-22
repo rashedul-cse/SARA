@@ -1,0 +1,39 @@
+{
+ "id": "opf04-rollback",
+ "source": "operate-first:moc__smaug:2021-12-01->2022-06-01",
+ "kind": "rollback",
+ "policy": "union",
+ "note": "",
+ "lost": [],
+ "corrupted": [],
+ "rollback": [
+  "Group/-/opf04-rollback.ai-services",
+  "Group/-/opf04-rollback.apicurio",
+  "Group/-/opf04-rollback.argocd-admins",
+  "Group/-/opf04-rollback.argocd-readonly",
+  "Group/-/opf04-rollback.ccx",
+  "Group/-/opf04-rollback.cluster-admins",
+  "Group/-/opf04-rollback.fde",
+  "Group/-/opf04-rollback.neu-students",
+  "Group/-/opf04-rollback.octo-otel-dev",
+  "Group/-/opf04-rollback.odh-admin",
+  "Group/-/opf04-rollback.osc-admins",
+  "Group/-/opf04-rollback.prometheus-ai",
+  "Group/-/opf04-rollback.superset-user"
+ ],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": [
+  "sara-builtin.admin",
+  "sara-builtin.cluster-admin",
+  "sara-builtin.cluster-monitoring-view",
+  "sara-builtin.cluster-reader",
+  "sara-builtin.edit",
+  "sara-builtin.jupyterhub-cluster",
+  "sara-builtin.openshift-pipelines-clusterinterceptors",
+  "sara-builtin.self-provisioner",
+  "sara-builtin.system:auth-delegator",
+  "sara-builtin.system:openshift:scc:privileged",
+  "sara-builtin.view"
+ ]
+}

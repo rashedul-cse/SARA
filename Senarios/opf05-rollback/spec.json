@@ -1,0 +1,38 @@
+{
+ "id": "opf05-rollback",
+ "source": "operate-first:emea__morty:2022-03-01->2022-09-01",
+ "kind": "rollback",
+ "policy": "union",
+ "note": "",
+ "lost": [],
+ "corrupted": [],
+ "rollback": [
+  "Group/-/opf05-rollback.argocd-readonly",
+  "Group/-/opf05-rollback.b4mad",
+  "Group/-/opf05-rollback.ccx",
+  "Group/-/opf05-rollback.cluster-admins",
+  "Group/-/opf05-rollback.curator",
+  "Group/-/opf05-rollback.octo-otel-dev",
+  "Group/-/opf05-rollback.octo-training-model",
+  "Group/-/opf05-rollback.octo-ushift-dev",
+  "Group/-/opf05-rollback.odh-admin",
+  "Group/-/opf05-rollback.operate-first",
+  "Group/-/opf05-rollback.psse-research",
+  "Group/-/opf05-rollback.sre",
+  "Group/-/opf05-rollback.superset-user",
+  "Group/-/opf05-rollback.thoth-devops",
+  "Group/-/opf05-rollback.uky-redhat"
+ ],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": [
+  "sara-builtin.admin",
+  "sara-builtin.cluster-admin",
+  "sara-builtin.cluster-monitoring-view",
+  "sara-builtin.cluster-reader",
+  "sara-builtin.self-provisioner",
+  "sara-builtin.sudoer",
+  "sara-builtin.system:auth-delegator",
+  "sara-builtin.view"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "id": "cor05-corrupt",
+ "source": "corpus:argoproj__argo-rollouts:v1.0.7->v1.1.1",
+ "kind": "corrupt",
+ "policy": "current",
+ "note": "",
+ "lost": [
+  "ClusterRoleBinding/-/cor05-corrupt.argo-rollouts"
+ ],
+ "corrupted": [
+  "ClusterRole/-/cor05-corrupt.argo-rollouts-aggregate-to-edit"
+ ],
+ "rollback": [],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": []
+}

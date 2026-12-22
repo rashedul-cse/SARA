@@ -1,0 +1,37 @@
+{
+ "id": "opf01-rollback",
+ "source": "operate-first:emea__balrog:2022-03-01->2022-09-01",
+ "kind": "rollback",
+ "policy": "union",
+ "note": "",
+ "lost": [],
+ "corrupted": [],
+ "rollback": [
+  "Group/-/opf01-rollback.ai-services",
+  "Group/-/opf01-rollback.argocd-admins",
+  "Group/-/opf01-rollback.data-science",
+  "Group/-/opf01-rollback.esi-project",
+  "Group/-/opf01-rollback.fde",
+  "Group/-/opf01-rollback.octo-otel-dev",
+  "Group/-/opf01-rollback.octo-training-model",
+  "Group/-/opf01-rollback.octo-ushift-dev",
+  "Group/-/opf01-rollback.odh-admin",
+  "Group/-/opf01-rollback.osc-admins",
+  "Group/-/opf01-rollback.prometheus-ai",
+  "Group/-/opf01-rollback.psse-research",
+  "Group/-/opf01-rollback.sre",
+  "Group/-/opf01-rollback.team-pixel",
+  "Group/-/opf01-rollback.tremor-demo"
+ ],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": [
+  "sara-builtin.admin",
+  "sara-builtin.cluster-admin",
+  "sara-builtin.cluster-monitoring-view",
+  "sara-builtin.cluster-reader",
+  "sara-builtin.self-provisioner",
+  "sara-builtin.system:auth-delegator",
+  "sara-builtin.view"
+ ]
+}

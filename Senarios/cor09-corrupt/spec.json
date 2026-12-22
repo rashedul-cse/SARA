@@ -1,0 +1,17 @@
+{
+ "id": "cor09-corrupt",
+ "source": "corpus:kubernetes-sigs__node-feature-discovery:v0.13.6->v0.14.6",
+ "kind": "corrupt",
+ "policy": "current",
+ "note": "",
+ "lost": [
+  "RoleBinding/cor09-corrupt--ns/nfd-worker"
+ ],
+ "corrupted": [
+  "Role/cor09-corrupt--ns/nfd-worker"
+ ],
+ "rollback": [],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": []
+}

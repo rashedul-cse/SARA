@@ -1,0 +1,15 @@
+{
+ "id": "cor06-loss",
+ "source": "corpus:argoproj__argo-rollouts:v1.5.1->v1.9.3",
+ "kind": "loss",
+ "policy": "current",
+ "note": "",
+ "lost": [
+  "ClusterRoleBinding/-/cor06-loss.argo-rollouts"
+ ],
+ "corrupted": [],
+ "rollback": [],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": []
+}

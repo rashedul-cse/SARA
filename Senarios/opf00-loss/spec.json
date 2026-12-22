@@ -1,0 +1,41 @@
+{
+ "id": "opf00-loss",
+ "source": "operate-first:emea__demo:2021-11-01->2022-05-01",
+ "kind": "loss",
+ "policy": "current",
+ "note": "",
+ "lost": [
+  "Group/-/opf00-loss.ai-services",
+  "Group/-/opf00-loss.b4mad",
+  "Group/-/opf00-loss.ccx",
+  "Group/-/opf00-loss.chi-rhug",
+  "Group/-/opf00-loss.cluster-admins",
+  "Group/-/opf00-loss.curator",
+  "Group/-/opf00-loss.emea-sa",
+  "Group/-/opf00-loss.enterprise-neurosystem",
+  "Group/-/opf00-loss.neu-students",
+  "Group/-/opf00-loss.opf-alerting",
+  "Group/-/opf00-loss.osc",
+  "Group/-/opf00-loss.peribolos-as-a-service",
+  "Group/-/opf00-loss.ray",
+  "Group/-/opf00-loss.rh-dus",
+  "Group/-/opf00-loss.sdap-mslsp",
+  "Group/-/opf00-loss.seraph",
+  "Group/-/opf00-loss.team-pixel",
+  "Group/-/opf00-loss.uky-redhat",
+  "RoleBinding/opf00-loss-opf-monitoring/namespace-admin-operate-first",
+  "RoleBinding/opf00-loss-opf-monitoring/namespace-view-data-science"
+ ],
+ "corrupted": [],
+ "rollback": [],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": [
+  "sara-builtin.admin",
+  "sara-builtin.cluster-admin",
+  "sara-builtin.cluster-monitoring-view",
+  "sara-builtin.cluster-reader",
+  "sara-builtin.self-provisioner",
+  "sara-builtin.view"
+ ]
+}

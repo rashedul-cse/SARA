@@ -1,0 +1,34 @@
+{
+ "id": "cor01-corrupt",
+ "source": "corpus:kubernetes-sigs__kueue:v0.11.9->v0.12.10",
+ "kind": "corrupt",
+ "policy": "current",
+ "note": "",
+ "lost": [
+  "ClusterRole/-/cor01-corrupt.cohort-editor-role",
+  "ClusterRole/-/cor01-corrupt.jaxjob-editor-role",
+  "ClusterRole/-/cor01-corrupt.jaxjob-viewer-role",
+  "ClusterRole/-/cor01-corrupt.job-editor-role",
+  "ClusterRole/-/cor01-corrupt.localqueue-viewer-role",
+  "ClusterRole/-/cor01-corrupt.metrics-reader",
+  "ClusterRole/-/cor01-corrupt.pytorchjob-viewer-role",
+  "ClusterRole/-/cor01-corrupt.rayjob-viewer-role",
+  "ClusterRole/-/cor01-corrupt.resourceflavor-viewer-role",
+  "ClusterRole/-/cor01-corrupt.tfjob-editor-role",
+  "ClusterRole/-/cor01-corrupt.workload-viewer-role"
+ ],
+ "corrupted": [
+  "ClusterRole/-/cor01-corrupt.batch-admin-role",
+  "ClusterRole/-/cor01-corrupt.mpijob-viewer-role",
+  "ClusterRole/-/cor01-corrupt.paddlejob-editor-role",
+  "ClusterRole/-/cor01-corrupt.raycluster-viewer-role",
+  "ClusterRole/-/cor01-corrupt.topology-viewer-role",
+  "ClusterRole/-/cor01-corrupt.xgboostjob-editor-role",
+  "ClusterRoleBinding/-/cor01-corrupt.manager-rolebinding",
+  "RoleBinding/cor01-corrupt-system/leader-election-rolebinding"
+ ],
+ "rollback": [],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": []
+}

@@ -1,0 +1,15 @@
+{
+ "id": "cor09-loss",
+ "source": "corpus:kubernetes-sigs__node-feature-discovery:v0.13.6->v0.14.6",
+ "kind": "loss",
+ "policy": "current",
+ "note": "",
+ "lost": [
+  "RoleBinding/cor09-loss--ns/nfd-worker"
+ ],
+ "corrupted": [],
+ "rollback": [],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": []
+}

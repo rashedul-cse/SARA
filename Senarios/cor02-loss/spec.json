@@ -1,0 +1,15 @@
+{
+ "id": "cor02-loss",
+ "source": "corpus:kubeflow__training-operator:v1.6.0->v1.7.0",
+ "kind": "loss",
+ "policy": "current",
+ "note": "",
+ "lost": [
+  "ClusterRole/-/cor02-loss.training-operator"
+ ],
+ "corrupted": [],
+ "rollback": [],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": []
+}

@@ -1,0 +1,626 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cor03-corrupt.appgroup-controller
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: cor03-corrupt
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - appgroup.diktyo.x-k8s.io
+  resources:
+  - appgroups
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - update
+  - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cor03-corrupt.network-aware-scheduler-handler
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: cor03-corrupt
+rules:
+- apiGroups:
+  - scheduling.sigs.x-k8s.io
+  resources:
+  - podgroups
+  - elasticquotas
+  - podgroups/status
+  - elasticquotas/status
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - update
+  - patch
+- apiGroups:
+  - appgroup.diktyo.x-k8s.io
+  resources:
+  - appgroups
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - update
+  - patch
+- apiGroups:
+  - networktopology.diktyo.x-k8s.io
+  resources:
+  - networktopologies
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - update
+  - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cor03-corrupt.networktopology-controller
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: cor03-corrupt
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - nodes
+  verbs:
+  - get
+  - list
+  - watch
+  - patch
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - update
+  - patch
+- apiGroups:
+  - appgroup.diktyo.x-k8s.io
+  resources:
+  - appgroups
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - update
+  - patch
+- apiGroups:
+  - networktopology.diktyo.x-k8s.io
+  resources:
+  - networktopologies
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - update
+  - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cor03-corrupt.noderesourcetoplogy-handler
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: cor03-corrupt
+rules:
+- apiGroups:
+  - topology.node.k8s.io
+  resources:
+  - noderesourcetopologies
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - nodes
+  verbs:
+  - get
+  - list
+  - patch
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+  - update
+- apiGroups:
+  - rbac.authorization.k8s.io
+  resources:
+  - '*'
+  verbs:
+  - '*'
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cor03-corrupt.scheduler-plugins-controller
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: cor03-corrupt
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - scheduling.x-k8s.io
+  resources:
+  - podgroups
+  - elasticquotas
+  - podgroups/status
+  - elasticquotas/status
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - update
+  - patch
+- apiGroups:
+  - ''
+  resources:
+  - events
+  verbs:
+  - create
+  - patch
+  - update
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cor03-corrupt.scheduler-plugins-scheduler
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: cor03-corrupt
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - namespaces
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  - events.k8s.io
+  resources:
+  - events
+  verbs:
+  - create
+  - patch
+  - update
+- apiGroups:
+  - coordination.k8s.io
+  resources:
+  - leases
+  verbs:
+  - create
+- apiGroups:
+  - coordination.k8s.io
+  resourceNames:
+  - '{{ .Values.scheduler.name }}'
+  resources:
+  - leases
+  verbs:
+  - get
+  - update
+- apiGroups:
+  - ''
+  resources:
+  - endpoints
+  verbs:
+  - create
+- apiGroups:
+  - ''
+  resourceNames:
+  - '{{ .Values.scheduler.name }}'
+  resources:
+  - endpoints
+  verbs:
+  - get
+  - update
+- apiGroups:
+  - ''
+  resources:
+  - nodes
+  verbs:
+  - get
+  - list
+  - watch
+  - patch
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  verbs:
+  - delete
+  - get
+  - list
+  - watch
+  - update
+- apiGroups:
+  - ''
+  resources:
+  - bindings
+  - pods/binding
+  verbs:
+  - create
+- apiGroups:
+  - ''
+  resources:
+  - pods/status
+  verbs:
+  - patch
+  - update
+- apiGroups:
+  - ''
+  resources:
+  - replicationcontrollers
+  - services
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apps
+  - extensions
+  resources:
+  - replicasets
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apps
+  resources:
+  - statefulsets
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - policy
+  resources:
+  - poddisruptionbudgets
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - persistentvolumeclaims
+  - persistentvolumes
+  verbs:
+  - get
+  - list
+  - watch
+  - patch
+  - update
+- apiGroups:
+  - authentication.k8s.io
+  resources:
+  - tokenreviews
+  verbs:
+  - create
+- apiGroups:
+  - authorization.k8s.io
+  resources:
+  - subjectaccessreviews
+  verbs:
+  - create
+- apiGroups:
+  - storage.k8s.io
+  resources:
+  - csinodes
+  - storageclasses
+  - csidrivers
+  - csistoragecapacities
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - topology.node.k8s.io
+  resources:
+  - noderesourcetopologies
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - scheduling.x-k8s.io
+  resources:
+  - podgroups
+  - elasticquotas
+  - podgroups/status
+  - elasticquotas/status
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - update
+  - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cor03-corrupt.system:kube-scheduler:plugins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: cor03-corrupt
+rules:
+- apiGroups:
+  - scheduling.sigs.x-k8s.io
+  resources:
+  - podgroups
+  - elasticquotas
+  - podgroups/status
+  - elasticquotas/status
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - update
+  - patch
+- apiGroups:
+  - appgroup.diktyo.x-k8s.io
+  resources:
+  - appgroups
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - update
+  - patch
+- apiGroups:
+  - networktopology.diktyo.x-k8s.io
+  resources:
+  - networktopologies
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - update
+  - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cor03-corrupt.appgroup-controller
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: cor03-corrupt
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cor03-corrupt.appgroup-controller
+subjects:
+- kind: ServiceAccount
+  name: appgroup-controller
+  namespace: cor03-corrupt-network-aware-controllers
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cor03-corrupt.my-scheduler-as-volume-scheduler
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: cor03-corrupt
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.system:volume-scheduler
+subjects:
+- kind: ServiceAccount
+  name: my-scheduler
+  namespace: cor03-corrupt-kube-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cor03-corrupt.network-aware-scheduler-as-kube-scheduler
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: cor03-corrupt
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cor03-corrupt.network-aware-scheduler-handler
+subjects:
+- kind: ServiceAccount
+  name: network-aware-scheduler
+  namespace: cor03-corrupt-kube-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cor03-corrupt.networkawarescheduler
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: cor03-corrupt
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cor03-corrupt.network-aware-scheduler-handler
+subjects:
+- kind: User
+  name: cor03-corrupt.system:kube-scheduler
+  namespace: kube-system
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cor03-corrupt.networktopology-controller
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: cor03-corrupt
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cor03-corrupt.networktopology-controller
+subjects:
+- kind: ServiceAccount
+  name: networktopology-controller
+  namespace: cor03-corrupt-network-aware-controllers
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cor03-corrupt.noderesourcetoplogy
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: cor03-corrupt
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cor03-corrupt.noderesourcetoplogy-handler
+subjects:
+- kind: User
+  name: cor03-corrupt.system:kube-scheduler
+  namespace: kube-system
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cor03-corrupt.scheduler-plugins-controller
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: cor03-corrupt
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cor03-corrupt.scheduler-plugins-controller
+subjects:
+- kind: ServiceAccount
+  name: scheduler-plugins-controller
+  namespace: cor03-corrupt-scheduler-plugins
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cor03-corrupt.system:kube-scheduler:plugins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: cor03-corrupt
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cor03-corrupt.system:kube-scheduler:plugins
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: User
+  name: cor03-corrupt.system:kube-scheduler
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cor03-corrupt.topo-aware-scheduler-as-kube-scheduler
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: cor03-corrupt
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cor03-corrupt.noderesourcetoplogy-handler
+subjects:
+- kind: ServiceAccount
+  name: topo-aware-scheduler
+  namespace: cor03-corrupt-kube-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: network-aware-scheduler-as-kube-scheduler
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: cor03-corrupt
+  namespace: cor03-corrupt-kube-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: extension-apiserver-authentication-reader
+subjects:
+- kind: ServiceAccount
+  name: network-aware-scheduler
+  namespace: cor03-corrupt-kube-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: topo-aware-scheduler-as-kube-scheduler
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: cor03-corrupt
+  namespace: cor03-corrupt-kube-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: extension-apiserver-authentication-reader
+subjects:
+- kind: ServiceAccount
+  name: topo-aware-scheduler
+  namespace: cor03-corrupt-kube-system

@@ -1,0 +1,17 @@
+{
+ "id": "cor00-loss",
+ "source": "corpus:fluxcd__flux2:v2.6.4->v2.10.2",
+ "kind": "loss",
+ "policy": "current",
+ "note": "",
+ "lost": [
+  "ClusterRoleBinding/-/cor00-loss.cluster-reconciler"
+ ],
+ "corrupted": [],
+ "rollback": [],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": [
+  "sara-builtin.cluster-admin"
+ ]
+}

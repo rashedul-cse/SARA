@@ -1,0 +1,20 @@
+{
+ "id": "cor03-loss",
+ "source": "corpus:kubernetes-sigs__scheduler-plugins:v0.30.12->v0.31.8",
+ "kind": "loss",
+ "policy": "current",
+ "note": "",
+ "lost": [
+  "ClusterRole/-/cor03-loss.scheduler-plugins-controller",
+  "ClusterRole/-/cor03-loss.system:kube-scheduler:plugins",
+  "ClusterRoleBinding/-/cor03-loss.my-scheduler-as-volume-scheduler",
+  "ClusterRoleBinding/-/cor03-loss.networkawarescheduler"
+ ],
+ "corrupted": [],
+ "rollback": [],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": [
+  "sara-builtin.system:volume-scheduler"
+ ]
+}

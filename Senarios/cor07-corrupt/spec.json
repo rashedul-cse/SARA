@@ -1,0 +1,17 @@
+{
+ "id": "cor07-corrupt",
+ "source": "corpus:open-policy-agent__gatekeeper:v3.16.3->v3.20.1",
+ "kind": "corrupt",
+ "policy": "current",
+ "note": "",
+ "lost": [
+  "Role/cor07-corrupt-gatekeeper-system/gatekeeper-manager-role"
+ ],
+ "corrupted": [
+  "ClusterRole/-/cor07-corrupt.gatekeeper-manager-role"
+ ],
+ "rollback": [],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": []
+}

@@ -1,0 +1,543 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cor04-corrupt.strimzi-cluster-operator-global
+  labels:
+    sara.test/cor04-corrupt-app: strimzi
+    sara.test/exp: '1'
+    sara.test/scenario: cor04-corrupt
+rules:
+- apiGroups:
+  - rbac.authorization.k8s.io
+  resources:
+  - clusterrolebindings
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - patch
+  - update
+- apiGroups:
+  - storage.k8s.io
+  resources:
+  - storageclasses
+  verbs:
+  - get
+- apiGroups:
+  - ''
+  resources:
+  - nodes
+  verbs:
+  - list
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cor04-corrupt.strimzi-cluster-operator-leader-election
+  labels:
+    sara.test/cor04-corrupt-app: strimzi
+    sara.test/exp: '1'
+    sara.test/scenario: cor04-corrupt
+rules:
+- apiGroups:
+  - coordination.k8s.io
+  resources:
+  - leases
+  verbs:
+  - create
+- apiGroups:
+  - coordination.k8s.io
+  resources:
+  - leases
+  resourceNames:
+  - strimzi-cluster-operator
+  verbs:
+  - get
+  - list
+  - watch
+  - delete
+  - patch
+  - update
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cor04-corrupt.strimzi-cluster-operator-namespaced
+  labels:
+    sara.test/cor04-corrupt-app: strimzi
+    sara.test/exp: '1'
+    sara.test/scenario: cor04-corrupt
+rules:
+- apiGroups:
+  - rbac.authorization.k8s.io
+  resources:
+  - rolebindings
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - patch
+  - update
+- apiGroups:
+  - rbac.authorization.k8s.io
+  resources:
+  - roles
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - patch
+  - update
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  - serviceaccounts
+  - configmaps
+  - services
+  - endpoints
+  - secrets
+  - persistentvolumeclaims
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - patch
+  - update
+- apiGroups:
+  - ''
+  resources:
+  - pods/resize
+  verbs:
+  - patch
+  - update
+- apiGroups:
+  - ''
+  resources:
+  - serviceaccounts/token
+  verbs:
+  - create
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  - replicasets
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - patch
+  - update
+- apiGroups:
+  - apps
+  resources:
+  - deployments/scale
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - events.k8s.io
+  resources:
+  - events
+  verbs:
+  - create
+- apiGroups:
+  - build.openshift.io
+  resources:
+  - buildconfigs
+  - buildconfigs/instantiate
+  - builds
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - patch
+  - update
+- apiGroups:
+  - networking.k8s.io
+  resources:
+  - networkpolicies
+  - ingresses
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - patch
+  - update
+- apiGroups:
+  - route.openshift.io
+  resources:
+  - routes
+  - routes/custom-host
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - patch
+  - update
+- apiGroups:
+  - image.openshift.io
+  resources:
+  - imagestreams
+  verbs:
+  - get
+- apiGroups:
+  - policy
+  resources:
+  - poddisruptionbudgets
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - patch
+  - update
+- apiGroups:
+  - gateway.networking.k8s.io
+  resources:
+  - tlsroutes
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - patch
+  - update
+- apiGroups:
+  - cert-manager.io
+  resources:
+  - certificates
+  verbs:
+  - get
+  - watch
+  - create
+  - delete
+  - patch
+  - update
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cor04-corrupt.strimzi-cluster-operator-watched
+  labels:
+    sara.test/cor04-corrupt-app: strimzi
+    sara.test/exp: '1'
+    sara.test/scenario: cor04-corrupt
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  verbs:
+  - watch
+  - list
+- apiGroups:
+  - kafka.strimzi.io
+  resources:
+  - kafkas
+  - kafkanodepools
+  - kafkaconnects
+  - kafkaconnectors
+  - kafkabridges
+  - kafkamirrormaker2s
+  - kafkarebalances
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - patch
+  - update
+- apiGroups:
+  - kafka.strimzi.io
+  resources:
+  - kafkas/status
+  - kafkanodepools/status
+  - kafkaconnects/status
+  - kafkaconnectors/status
+  - kafkabridges/status
+  - kafkamirrormaker2s/status
+  - kafkarebalances/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - kafka.strimzi.io
+  resources:
+  - kafkas/finalizers
+  - kafkanodepools/finalizers
+  - kafkaconnects/finalizers
+  - kafkaconnectors/finalizers
+  - kafkabridges/finalizers
+  - kafkamirrormaker2s/finalizers
+  - kafkarebalances/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - core.strimzi.io
+  resources:
+  - strimzipodsets
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - patch
+  - update
+- apiGroups:
+  - core.strimzi.io
+  resources:
+  - strimzipodsets/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - core.strimzi.io
+  resources:
+  - strimzipodsets/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - kafka.strimzi.io
+  resources:
+  - kafkarebalances
+  verbs:
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cor04-corrupt.strimzi-entity-operator
+  labels:
+    sara.test/cor04-corrupt-app: strimzi
+    sara.test/exp: '1'
+    sara.test/scenario: cor04-corrupt
+rules:
+- apiGroups:
+  - kafka.strimzi.io
+  resources:
+  - kafkatopics
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - patch
+  - update
+  - delete
+- apiGroups:
+  - kafka.strimzi.io
+  resources:
+  - kafkausers
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - patch
+  - update
+- apiGroups:
+  - kafka.strimzi.io
+  resources:
+  - kafkatopics/status
+  - kafkausers/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - kafka.strimzi.io
+  resources:
+  - kafkatopics/finalizers
+  - kafkausers/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - ''
+  resources:
+  - secrets
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - delete
+  - patch
+  - update
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cor04-corrupt.strimzi-kafka-broker
+  labels:
+    sara.test/cor04-corrupt-app: strimzi
+    sara.test/exp: '1'
+    sara.test/scenario: cor04-corrupt
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - nodes
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cor04-corrupt.strimzi-kafka-client
+  labels:
+    sara.test/cor04-corrupt-app: strimzi
+    sara.test/exp: '1'
+    sara.test/scenario: cor04-corrupt
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - nodes
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cor04-corrupt.strimzi-cluster-operator
+  labels:
+    sara.test/cor04-corrupt-app: strimzi
+    sara.test/exp: '1'
+    sara.test/scenario: cor04-corrupt
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cor04-corrupt.strimzi-cluster-operator-global
+subjects:
+- kind: ServiceAccount
+  name: strimzi-cluster-operator
+  namespace: cor04-corrupt-myproject
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cor04-corrupt.strimzi-cluster-operator-kafka-broker-delegation
+  labels:
+    sara.test/cor04-corrupt-app: strimzi
+    sara.test/exp: '1'
+    sara.test/scenario: cor04-corrupt
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cor04-corrupt.strimzi-kafka-broker
+subjects:
+- kind: ServiceAccount
+  name: strimzi-cluster-operator
+  namespace: cor04-corrupt-myproject
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cor04-corrupt.strimzi-cluster-operator-kafka-client-delegation
+  labels:
+    sara.test/cor04-corrupt-app: strimzi
+    sara.test/exp: '1'
+    sara.test/scenario: cor04-corrupt
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cor04-corrupt.strimzi-kafka-client
+subjects:
+- kind: ServiceAccount
+  name: strimzi-cluster-operator
+  namespace: cor04-corrupt-myproject
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: strimzi-cluster-operator
+  labels:
+    sara.test/cor04-corrupt-app: strimzi
+    sara.test/exp: '1'
+    sara.test/scenario: cor04-corrupt
+  namespace: cor04-corrupt--ns
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cor04-corrupt.strimzi-cluster-operator-namespaced
+subjects:
+- kind: ServiceAccount
+  name: strimzi-cluster-operator
+  namespace: cor04-corrupt-myproject
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: strimzi-cluster-operator-entity-operator-delegation
+  labels:
+    sara.test/cor04-corrupt-app: strimzi
+    sara.test/exp: '1'
+    sara.test/scenario: cor04-corrupt
+  namespace: cor04-corrupt--ns
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cor04-corrupt.strimzi-entity-operator
+subjects:
+- kind: ServiceAccount
+  name: strimzi-cluster-operator
+  namespace: cor04-corrupt-myproject
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: strimzi-cluster-operator-leader-election
+  labels:
+    sara.test/cor04-corrupt-app: strimzi
+    sara.test/exp: '1'
+    sara.test/scenario: cor04-corrupt
+  namespace: cor04-corrupt--ns
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cor04-corrupt.strimzi-cluster-operator-leader-election
+subjects:
+- kind: ServiceAccount
+  name: strimzi-cluster-operator
+  namespace: cor04-corrupt-myproject
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: strimzi-cluster-operator-watched
+  labels:
+    sara.test/cor04-corrupt-app: strimzi
+    sara.test/exp: '1'
+    sara.test/scenario: cor04-corrupt
+  namespace: cor04-corrupt--ns
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cor04-corrupt.strimzi-cluster-operator-watched
+subjects:
+- kind: ServiceAccount
+  name: strimzi-cluster-operator
+  namespace: cor04-corrupt-myproject

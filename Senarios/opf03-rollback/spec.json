@@ -1,0 +1,33 @@
+{
+ "id": "opf03-rollback",
+ "source": "operate-first:moc__smaug:2022-08-01->2023-02-01",
+ "kind": "rollback",
+ "policy": "union",
+ "note": "",
+ "lost": [],
+ "corrupted": [],
+ "rollback": [
+  "ClusterRole/-/opf03-rollback.service-catalog-k8s-plugin",
+  "ClusterRoleBinding/-/opf03-rollback.service-catalog-k8s-plugin",
+  "Group/-/opf03-rollback.cluster-admins",
+  "Group/-/opf03-rollback.pulp",
+  "Group/-/opf03-rollback.thoth",
+  "Group/-/opf03-rollback.vault-admins"
+ ],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": [
+  "sara-builtin.admin",
+  "sara-builtin.cluster-admin",
+  "sara-builtin.cluster-monitoring-view",
+  "sara-builtin.cluster-reader",
+  "sara-builtin.edit",
+  "sara-builtin.jupyterhub-cluster",
+  "sara-builtin.openshift-pipelines-clusterinterceptors",
+  "sara-builtin.self-provisioner",
+  "sara-builtin.system:auth-delegator",
+  "sara-builtin.system:openshift:scc:privileged",
+  "sara-builtin.system:openshift:scc:restricted-seccomp",
+  "sara-builtin.view"
+ ]
+}

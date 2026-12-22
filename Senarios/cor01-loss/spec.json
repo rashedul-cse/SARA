@@ -1,0 +1,25 @@
+{
+ "id": "cor01-loss",
+ "source": "corpus:kubernetes-sigs__kueue:v0.11.9->v0.12.10",
+ "kind": "loss",
+ "policy": "current",
+ "note": "",
+ "lost": [
+  "ClusterRole/-/cor01-loss.cohort-editor-role",
+  "ClusterRole/-/cor01-loss.jaxjob-editor-role",
+  "ClusterRole/-/cor01-loss.jaxjob-viewer-role",
+  "ClusterRole/-/cor01-loss.job-editor-role",
+  "ClusterRole/-/cor01-loss.localqueue-viewer-role",
+  "ClusterRole/-/cor01-loss.metrics-reader",
+  "ClusterRole/-/cor01-loss.pytorchjob-viewer-role",
+  "ClusterRole/-/cor01-loss.rayjob-viewer-role",
+  "ClusterRole/-/cor01-loss.resourceflavor-viewer-role",
+  "ClusterRole/-/cor01-loss.tfjob-editor-role",
+  "ClusterRole/-/cor01-loss.workload-viewer-role"
+ ],
+ "corrupted": [],
+ "rollback": [],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": []
+}

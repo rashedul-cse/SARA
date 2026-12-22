@@ -1,0 +1,17 @@
+{
+ "id": "cor02-corrupt",
+ "source": "corpus:kubeflow__training-operator:v1.6.0->v1.7.0",
+ "kind": "corrupt",
+ "policy": "current",
+ "note": "",
+ "lost": [
+  "ClusterRole/-/cor02-corrupt.training-operator"
+ ],
+ "corrupted": [
+  "ClusterRoleBinding/-/cor02-corrupt.training-operator"
+ ],
+ "rollback": [],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": []
+}

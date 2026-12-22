@@ -1,0 +1,15 @@
+{
+ "id": "cor07-loss",
+ "source": "corpus:open-policy-agent__gatekeeper:v3.16.3->v3.20.1",
+ "kind": "loss",
+ "policy": "current",
+ "note": "",
+ "lost": [
+  "Role/cor07-loss-gatekeeper-system/gatekeeper-manager-role"
+ ],
+ "corrupted": [],
+ "rollback": [],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": []
+}

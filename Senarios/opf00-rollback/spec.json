@@ -1,0 +1,33 @@
+{
+ "id": "opf00-rollback",
+ "source": "operate-first:emea__demo:2021-11-01->2022-05-01",
+ "kind": "rollback",
+ "policy": "union",
+ "note": "",
+ "lost": [],
+ "corrupted": [],
+ "rollback": [
+  "Group/-/opf00-rollback.ai-services",
+  "Group/-/opf00-rollback.apicurio",
+  "Group/-/opf00-rollback.b4mad",
+  "Group/-/opf00-rollback.ccx",
+  "Group/-/opf00-rollback.cluster-admins",
+  "Group/-/opf00-rollback.curator",
+  "Group/-/opf00-rollback.data-science",
+  "Group/-/opf00-rollback.fybrik",
+  "Group/-/opf00-rollback.odh-admin",
+  "Group/-/opf00-rollback.osc-admins",
+  "Group/-/opf00-rollback.superset-user",
+  "Group/-/opf00-rollback.thoth"
+ ],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": [
+  "sara-builtin.admin",
+  "sara-builtin.cluster-admin",
+  "sara-builtin.cluster-monitoring-view",
+  "sara-builtin.cluster-reader",
+  "sara-builtin.self-provisioner",
+  "sara-builtin.view"
+ ]
+}

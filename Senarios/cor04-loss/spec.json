@@ -1,0 +1,18 @@
+{
+ "id": "cor04-loss",
+ "source": "corpus:strimzi__strimzi-kafka-operator:1.2.0->1.3.1",
+ "kind": "loss",
+ "policy": "current",
+ "note": "",
+ "lost": [
+  "ClusterRole/-/cor04-loss.strimzi-cluster-operator-leader-election",
+  "ClusterRole/-/cor04-loss.strimzi-cluster-operator-watched",
+  "ClusterRole/-/cor04-loss.strimzi-entity-operator",
+  "ClusterRole/-/cor04-loss.strimzi-kafka-client"
+ ],
+ "corrupted": [],
+ "rollback": [],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": []
+}

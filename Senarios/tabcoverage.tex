@@ -1,0 +1,12 @@
+Loss of objects & 30 & creates; Velero order\\
+Corrupted survivors & 21 & merge patches over truncated objects\\
+Planned rollback & 23 & overwrites of active objects\\
+Targeted cases (Theorem 3(c), odd cycle, four-object tuple, roleRef, Velero-label selector) & 6 & t1--t6; also counted above\\
+Aggregate selecting a Velero restore label & 2 & t5 patch succeeds; t6 patch rejected by admission, label-only fallback\\
+Pre-recovery convergence check (E0) & 76 & 161 runs; all passed, 0 forbidden allows\\
+Aggregated ClusterRoles & 40 & real controller; settlement waited for\\
+Group objects & 21 & stored via CRD; membership read by the probe client\\
+References to built-in roles & 26 & symbolic in the model; decisions not probed\\
+roleRef changes (HTTP 422, label-only fallback) & 8 & 8 writes\\
+Phased recovery with deletions & 7 & authorizer barriers; 38 hazard probes\\
+Injected faults (dropped write, concurrent binding, mutation) & 70 & gate must halt\\

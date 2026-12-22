@@ -1,0 +1,564 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: syn02-rollback.platform-view
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+rules: []
+aggregationRule:
+  clusterRoleSelectors:
+  - matchLabels:
+      sara.test/syn02-rollback-aggregate-to-platform-view: 'true'
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: syn02-rollback.view-ext0
+  labels:
+    sara.test/syn02-rollback-aggregate-to-platform-view: 'true'
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pvcs
+  - reports
+  - services
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: syn02-rollback.view-ext1
+  labels:
+    sara.test/syn02-rollback-aggregate-to-platform-view: 'true'
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pvcs
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: syn02-rollback.view-ext2
+  labels:
+    sara.test/syn02-rollback-aggregate-to-platform-view: 'true'
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  - secrets
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: syn02-rollback.platform-view
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: syn02-rollback.platform-view
+subjects:
+- kind: User
+  name: syn02-rollback.u00
+- kind: User
+  name: syn02-rollback.u06
+- kind: User
+  name: syn02-rollback.u09
+- kind: User
+  name: syn02-rollback.u13
+- kind: User
+  name: syn02-rollback.u15
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team0-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team0
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - ingresses
+  - deployments
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team0-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team0
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - jobs
+  - deployments
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team0-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team0
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pvcs
+  - ingresses
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team0-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team0
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - reports
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team1-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team1
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - ingresses
+  - pvcs
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team1-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team1
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - jobs
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team1-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team1
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team1-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team1
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - secrets
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team2-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team2
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  - configmaps
+  - secrets
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team2-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team2
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - invoices
+  - pvcs
+  - jobs
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team2-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team2
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  - invoices
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team2-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team2
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - reports
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team0-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team0
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team0-role0
+subjects:
+- kind: User
+  name: syn02-rollback.u00
+- kind: User
+  name: syn02-rollback.u08
+- kind: User
+  name: syn02-rollback.u16
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team0-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team0
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team0-role1
+subjects:
+- kind: User
+  name: syn02-rollback.u04
+- kind: User
+  name: syn02-rollback.u08
+- kind: User
+  name: syn02-rollback.u14
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team0-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team0
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team0-role2
+subjects:
+- kind: User
+  name: syn02-rollback.u00
+- kind: User
+  name: syn02-rollback.u04
+- kind: User
+  name: syn02-rollback.u08
+- kind: User
+  name: syn02-rollback.u16
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team0-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team0
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team0-role3
+subjects:
+- kind: User
+  name: syn02-rollback.u00
+- kind: User
+  name: syn02-rollback.u08
+- kind: User
+  name: syn02-rollback.u16
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team1-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team1
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team1-role0
+subjects:
+- kind: User
+  name: syn02-rollback.u10
+- kind: User
+  name: syn02-rollback.u17
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team1-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team1
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team1-role1
+subjects:
+- kind: User
+  name: syn02-rollback.u10
+- kind: User
+  name: syn02-rollback.u17
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team1-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team1
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team1-role2
+subjects:
+- kind: User
+  name: syn02-rollback.u10
+- kind: User
+  name: syn02-rollback.u12
+- kind: User
+  name: syn02-rollback.u17
+- kind: User
+  name: syn02-rollback.u19
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team1-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team1
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team1-role3
+subjects:
+- kind: User
+  name: syn02-rollback.u10
+- kind: User
+  name: syn02-rollback.u12
+- kind: User
+  name: syn02-rollback.u17
+- kind: User
+  name: syn02-rollback.u19
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team2-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team2
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team2-role0
+subjects:
+- kind: User
+  name: syn02-rollback.u06
+- kind: User
+  name: syn02-rollback.u09
+- kind: User
+  name: syn02-rollback.u11
+- kind: User
+  name: syn02-rollback.u15
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team2-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team2
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team2-role1
+subjects:
+- kind: User
+  name: syn02-rollback.u05
+- kind: User
+  name: syn02-rollback.u06
+- kind: User
+  name: syn02-rollback.u09
+- kind: User
+  name: syn02-rollback.u11
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team2-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team2
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team2-role2
+subjects:
+- kind: User
+  name: syn02-rollback.u03
+- kind: User
+  name: syn02-rollback.u07
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team2-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn02-rollback
+  namespace: syn02-rollback-team2
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team2-role3
+subjects:
+- kind: User
+  name: syn02-rollback.u05

@@ -1,0 +1,17 @@
+{
+ "id": "syn04-rollback",
+ "source": "synthetic",
+ "kind": "rollback",
+ "policy": "union",
+ "note": "",
+ "lost": [],
+ "corrupted": [],
+ "rollback": [
+  "ClusterRole/-/syn04-rollback.view-ext0",
+  "Role/syn04-rollback-team1/team1-role3",
+  "RoleBinding/syn04-rollback-team2/team2-role0"
+ ],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": []
+}

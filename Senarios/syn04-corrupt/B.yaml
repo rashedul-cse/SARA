@@ -1,0 +1,568 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: syn04-corrupt.platform-view
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+rules: []
+aggregationRule:
+  clusterRoleSelectors:
+  - matchLabels:
+      sara.test/syn04-corrupt-aggregate-to-platform-view: 'true'
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: syn04-corrupt.view-ext0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: syn04-corrupt.view-ext1
+  labels:
+    sara.test/syn04-corrupt-aggregate-to-platform-view: 'true'
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - invoices
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: syn04-corrupt.view-ext2
+  labels:
+    sara.test/syn04-corrupt-aggregate-to-platform-view: 'true'
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - reports
+  - pvcs
+  - services
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: syn04-corrupt.platform-view
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: syn04-corrupt.platform-view
+subjects:
+- kind: User
+  name: syn04-corrupt.u02
+- kind: User
+  name: syn04-corrupt.u07
+- kind: User
+  name: syn04-corrupt.u08
+- kind: User
+  name: syn04-corrupt.u18
+- kind: User
+  name: syn04-corrupt.u20
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team0-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team0
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - jobs
+  - reports
+  - configmaps
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team0-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team0
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team0-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team0
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team0-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team0
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pvcs
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team1-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team1
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  - ingresses
+  - pvcs
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team1-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team1
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - deployments
+  - services
+  - configmaps
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team1-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team1
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - jobs
+  - reports
+  - invoices
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team1-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team1
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - jobs
+  - pvcs
+  - deployments
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team2-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team2
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - secrets
+  - ingresses
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team2-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team2
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - ingresses
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team2-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team2
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team2-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team2
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team0-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team0
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team0-role0
+subjects:
+- kind: User
+  name: syn04-corrupt.u02
+- kind: User
+  name: syn04-corrupt.u03
+- kind: User
+  name: syn04-corrupt.u14
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team0-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team0
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team0-role1
+subjects:
+- kind: User
+  name: syn04-corrupt.u02
+- kind: User
+  name: syn04-corrupt.u09
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team0-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team0
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team0-role2
+subjects:
+- kind: User
+  name: syn04-corrupt.u09
+- kind: User
+  name: syn04-corrupt.u14
+- kind: User
+  name: syn04-corrupt.u15
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team0-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team0
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team0-role3
+subjects:
+- kind: User
+  name: syn04-corrupt.u13
+- kind: User
+  name: syn04-corrupt.u14
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team1-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team1
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team1-role0
+subjects:
+- kind: User
+  name: syn04-corrupt.u08
+- kind: User
+  name: syn04-corrupt.u10
+- kind: User
+  name: syn04-corrupt.u11
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team1-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team1
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team1-role1
+subjects:
+- kind: User
+  name: syn04-corrupt.u00
+- kind: User
+  name: syn04-corrupt.u18
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team1-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team1
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team1-role2
+subjects:
+- kind: User
+  name: syn04-corrupt.u00
+- kind: User
+  name: syn04-corrupt.u10
+- kind: User
+  name: syn04-corrupt.u11
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team1-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team1
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team1-role3
+subjects:
+- kind: User
+  name: syn04-corrupt.u00
+- kind: User
+  name: syn04-corrupt.u11
+- kind: User
+  name: syn04-corrupt.u18
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team2-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team2
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team2-role0
+subjects:
+- kind: User
+  name: syn04-corrupt.u01
+- kind: User
+  name: syn04-corrupt.u07
+- kind: User
+  name: syn04-corrupt.u12
+- kind: User
+  name: syn04-corrupt.u20
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team2-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team2
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team2-role1
+subjects:
+- kind: User
+  name: syn04-corrupt.u01
+- kind: User
+  name: syn04-corrupt.u07
+- kind: User
+  name: syn04-corrupt.u12
+- kind: User
+  name: syn04-corrupt.u20
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team2-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team2
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team2-role2
+subjects:
+- kind: User
+  name: syn04-corrupt.u12
+- kind: User
+  name: syn04-corrupt.u17
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team2-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn04-corrupt
+  namespace: syn04-corrupt-team2
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team2-role3
+subjects:
+- kind: User
+  name: syn04-corrupt.u01
+- kind: User
+  name: syn04-corrupt.u07
+- kind: User
+  name: syn04-corrupt.u17
+- kind: User
+  name: syn04-corrupt.u20

@@ -1,0 +1,556 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: syn05-loss.platform-view
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+rules: []
+aggregationRule:
+  clusterRoleSelectors:
+  - matchLabels:
+      sara.test/syn05-loss-aggregate-to-platform-view: 'true'
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: syn05-loss.view-ext0
+  labels:
+    sara.test/syn05-loss-aggregate-to-platform-view: 'true'
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - deployments
+  - configmaps
+  - secrets
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: syn05-loss.view-ext1
+  labels:
+    sara.test/syn05-loss-aggregate-to-platform-view: 'true'
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pvcs
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: syn05-loss.view-ext2
+  labels:
+    sara.test/syn05-loss-aggregate-to-platform-view: 'true'
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pvcs
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: syn05-loss.platform-view
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: syn05-loss.platform-view
+subjects:
+- kind: User
+  name: syn05-loss.u00
+- kind: User
+  name: syn05-loss.u02
+- kind: User
+  name: syn05-loss.u05
+- kind: User
+  name: syn05-loss.u09
+- kind: User
+  name: syn05-loss.u20
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team0-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team0
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - jobs
+  - configmaps
+  - pvcs
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team0-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team0
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pvcs
+  - reports
+  - configmaps
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team0-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team0
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - ingresses
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team0-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team0
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  - jobs
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team1-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team1
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  - deployments
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team1-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team1
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - secrets
+  - invoices
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team1-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team1
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  - reports
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team1-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team1
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team2-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team2
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - reports
+  - pvcs
+  - invoices
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team2-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team2
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - reports
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team2-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team2
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - invoices
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team2-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team2
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  - pvcs
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team0-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team0
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team0-role0
+subjects:
+- kind: User
+  name: syn05-loss.u15
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team0-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team0
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team0-role1
+subjects:
+- kind: User
+  name: syn05-loss.u04
+- kind: User
+  name: syn05-loss.u08
+- kind: User
+  name: syn05-loss.u09
+- kind: User
+  name: syn05-loss.u17
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team0-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team0
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team0-role2
+subjects:
+- kind: User
+  name: syn05-loss.u09
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team0-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team0
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team0-role3
+subjects:
+- kind: User
+  name: syn05-loss.u11
+- kind: User
+  name: syn05-loss.u17
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team1-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team1
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team1-role0
+subjects:
+- kind: User
+  name: syn05-loss.u00
+- kind: User
+  name: syn05-loss.u07
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team1-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team1
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team1-role1
+subjects:
+- kind: User
+  name: syn05-loss.u00
+- kind: User
+  name: syn05-loss.u07
+- kind: User
+  name: syn05-loss.u12
+- kind: User
+  name: syn05-loss.u14
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team1-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team1
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team1-role2
+subjects:
+- kind: User
+  name: syn05-loss.u02
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team1-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team1
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team1-role3
+subjects:
+- kind: User
+  name: syn05-loss.u07
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team2-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team2
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team2-role0
+subjects:
+- kind: User
+  name: syn05-loss.u01
+- kind: User
+  name: syn05-loss.u05
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team2-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team2
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team2-role1
+subjects:
+- kind: User
+  name: syn05-loss.u05
+- kind: User
+  name: syn05-loss.u10
+- kind: User
+  name: syn05-loss.u16
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team2-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team2
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team2-role2
+subjects:
+- kind: User
+  name: syn05-loss.u10
+- kind: User
+  name: syn05-loss.u13
+- kind: User
+  name: syn05-loss.u16
+- kind: User
+  name: syn05-loss.u18
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team2-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn05-loss
+  namespace: syn05-loss-team2
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team2-role3
+subjects:
+- kind: User
+  name: syn05-loss.u01
+- kind: User
+  name: syn05-loss.u13
+- kind: User
+  name: syn05-loss.u19

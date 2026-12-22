@@ -1,0 +1,1596 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf07-loss.acme-operator
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+rules:
+- apiGroups:
+  - route.openshift.io
+  resources:
+  - routes
+  verbs:
+  - create
+  - get
+  - list
+  - watch
+  - update
+  - patch
+  - delete
+  - deletecollection
+- apiGroups:
+  - route.openshift.io
+  resources:
+  - routes/custom-host
+  verbs:
+  - create
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  - services
+  - secrets
+  verbs:
+  - create
+  - get
+  - list
+  - watch
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ''
+  resources:
+  - events
+  verbs:
+  - create
+  - update
+  - patch
+- apiGroups:
+  - ''
+  resources:
+  - limitranges
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apps
+  resources:
+  - replicasets
+  verbs:
+  - create
+  - get
+  - list
+  - watch
+  - update
+  - patch
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf07-loss.fybrik-admin-cr
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+rules:
+- apiGroups:
+  - app.fybrik.io
+  resources:
+  - fybrikapplications
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - app.fybrik.io
+  resources:
+  - fybrikapplications/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - motion.fybrik.io
+  resources:
+  - streamtransfers
+  - streamtransfers/finalizers
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - motion.fybrik.io
+  resources:
+  - streamtransfers/status
+  verbs:
+  - get
+  - update
+  - patch
+- apiGroups:
+  - motion.fybrik.io
+  resources:
+  - batchtransfers
+  - batchtransfers/finalizers
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - motion.fybrik.io
+  resources:
+  - batchtransfers/status
+  verbs:
+  - get
+  - update
+  - patch
+- apiGroups:
+  - app.fybrik.io
+  resources:
+  - blueprints
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - app.fybrik.io
+  resources:
+  - blueprints/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - app.fybrik.io
+  resources:
+  - plotters
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - app.fybrik.io
+  resources:
+  - plotters/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - app.fybrik.io
+  resources:
+  - fybrikstorageaccounts
+  - fybrikmodules
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - katalog.fybrik.io
+  resources:
+  - assets
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+  - deletecollection
+- apiGroups:
+  - com.ie.ibm.hpsys
+  resources:
+  - datasets
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf07-loss.kepler-clusterrole
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - nodes/metrics
+  - nodes/proxy
+  - nodes/stats
+  verbs:
+  - get
+  - watch
+  - list
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf07-loss.opendatahub-operator
+  labels:
+    sara.test/opf07-loss-kubernetes.io-bootstrapping: rbac-defaults
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+rules:
+- apiGroups:
+  - '*'
+  resources:
+  - '*'
+  verbs:
+  - '*'
+- nonResourceURLs:
+  - '*'
+  verbs:
+  - '*'
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf07-loss.pytorchjobs-create-aggregate-to-admin
+  labels:
+    sara.test/opf07-loss-rbac.authorization.k8s.io-aggregate-to-admin: 'true'
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+rules:
+- apiGroups:
+  - kubeflow.org
+  resources:
+  - pytorchjobs
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf07-loss.reloader-reloader-role
+  labels:
+    sara.test/opf07-loss-app: reloader-reloader
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - secrets
+  - configmaps
+  verbs:
+  - list
+  - get
+  - watch
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  - daemonsets
+  - statefulsets
+  verbs:
+  - list
+  - get
+  - update
+  - patch
+- apiGroups:
+  - extensions
+  resources:
+  - deployments
+  - daemonsets
+  verbs:
+  - list
+  - get
+  - update
+  - patch
+- apiGroups:
+  - apps.openshift.io
+  resources:
+  - deploymentconfigs
+  verbs:
+  - list
+  - get
+  - update
+  - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf07-loss.service-catalog-k8s-plugin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  - services
+  - configmaps
+  verbs:
+  - get
+  - watch
+  - list
+- apiGroups:
+  - metrics.k8s.io
+  resources:
+  - pods
+  verbs:
+  - get
+  - watch
+  - list
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  - replicasets
+  - statefulsets
+  verbs:
+  - get
+  - watch
+  - list
+- apiGroups:
+  - autoscaling
+  resources:
+  - horizontalpodautoscalers
+  verbs:
+  - get
+  - watch
+  - list
+- apiGroups:
+  - networking.k8s.io
+  resources:
+  - ingresses
+  verbs:
+  - get
+  - watch
+  - list
+- apiGroups:
+  - batch
+  resources:
+  - jobs
+  - cronjobs
+  verbs:
+  - get
+  - watch
+  - list
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf07-loss.strimzi-aggregate-to-admin
+  labels:
+    sara.test/opf07-loss-rbac.authorization.k8s.io-aggregate-to-admin: 'true'
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+rules:
+- apiGroups:
+  - kafka.strimzi.io
+  resources:
+  - kafkabridges
+  - kafkaconnectors
+  - kafkaconnects
+  - kafkamirrormaker2s
+  - kafkamirrormakers
+  - kafkarebalances
+  - kafkas
+  - kafkatopics
+  - kafkausers
+  verbs:
+  - create
+  - delete
+  - deletecollection
+  - get
+  - list
+  - patch
+  - update
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf07-loss.acme-operator
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opf07-loss.acme-operator
+subjects:
+- kind: ServiceAccount
+  name: openshift-acme
+  namespace: opf07-loss-acme-operator
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf07-loss.cluster-admins-rb
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.cluster-admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.cluster-admins
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf07-loss.cluster-readers
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.cluster-reader
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.system:cluster-readers
+- kind: Group
+  name: opf07-loss.cluster-readers
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf07-loss.eso-tokenreview
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.system:auth-delegator
+subjects:
+- kind: ServiceAccount
+  name: eso-vault-auth
+  namespace: opf07-loss-external-secrets-operator
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf07-loss.fybrik-admin-crb
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opf07-loss.fybrik-admin-cr
+subjects:
+- kind: ServiceAccount
+  name: manager
+  namespace: opf07-loss-fybrik-system
+- kind: Group
+  name: opf07-loss.fybrik
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf07-loss.k8s-annotations-exporter
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.cluster-reader
+subjects:
+- kind: ServiceAccount
+  name: k8s-annotations-exporter
+  namespace: opf07-loss-opf-monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf07-loss.kepler-clusterrole-binding
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opf07-loss.kepler-clusterrole
+subjects:
+- kind: ServiceAccount
+  name: kepler-sa
+  namespace: opf07-loss-kepler-monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf07-loss.opendatahub-operator
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opf07-loss.opendatahub-operator
+subjects:
+- kind: ServiceAccount
+  name: opendatahub-operator
+  namespace: opf07-loss-opendatahub-operator
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf07-loss.reloader-reloader-role-binding
+  labels:
+    sara.test/opf07-loss-app: reloader-reloader
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opf07-loss.reloader-reloader-role
+subjects:
+- kind: ServiceAccount
+  name: reloader-reloader
+  namespace: opf07-loss-reloader
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf07-loss.self-provisioners
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.self-provisioner
+subjects: []
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf07-loss.service-catalog-k8s-plugin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opf07-loss.service-catalog-k8s-plugin
+subjects:
+- kind: ServiceAccount
+  name: service-catalog-k8s-plugin
+  namespace: opf07-loss-service-catalog-k8s-plugin
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-loss.cluster-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+users:
+- opf07-loss.Gregory-Pereira
+- opf07-loss.HumairAK
+- opf07-loss.MightyNerdEric
+- opf07-loss.erikerlandson
+- opf07-loss.harshad16
+- opf07-loss.hukhan
+- opf07-loss.mmikhail
+- opf07-loss.redmikhail
+- opf07-loss.rynofinn
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-loss.cluster-readers
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+users:
+- opf07-loss.MightyNerdEric
+- opf07-loss.rootfs
+- opf07-loss.rynofinn
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-loss.fybrik
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+users:
+- opf07-loss.Mohammad-nassar10
+- opf07-loss.eletonia
+- opf07-loss.flora177
+- opf07-loss.michaelfactor
+- opf07-loss.revit13
+- opf07-loss.roee88
+- opf07-loss.ronenkat
+- opf07-loss.roytman
+- opf07-loss.shlomitk1
+- opf07-loss.simanadler
+- opf07-loss.tomersolomon1
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-loss.grafana-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+users: []
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-loss.grafana-editor
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+users:
+- opf07-loss.caldeirav
+- opf07-loss.husky-parul
+- opf07-loss.rootfs
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-loss.grafana-viewer
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+users:
+- opf07-loss.riekrh
+- opf07-loss.roastdeer
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-loss.inception-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+users:
+- opf07-loss.MightyNerdEric
+- opf07-loss.rynofinn
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-loss.kafka-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+users:
+- opf07-loss.bryonbaker
+- opf07-loss.caldeirav
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-loss.kepler-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+users:
+- opf07-loss.caldeirav
+- opf07-loss.husky-parul
+- opf07-loss.rootfs
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-loss.kubeflow-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+users:
+- opf07-loss.Shreyanand
+- opf07-loss.anishasthana
+- opf07-loss.oindrillac
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-loss.odh-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+users:
+- opf07-loss.4n4nd
+- opf07-loss.Gkrumbach07
+- opf07-loss.Gregory-Pereira
+- opf07-loss.HumairAK
+- opf07-loss.caldeirav
+- opf07-loss.erikerlandson
+- opf07-loss.harshad16
+- opf07-loss.myeung18
+- opf07-loss.redmikhail
+- opf07-loss.rimolive
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-loss.odh-users
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+users:
+- opf07-loss.MichaelClifford
+- opf07-loss.MichaelTiemannOSC
+- opf07-loss.Shreyanand
+- opf07-loss.aakankshaduggal
+- opf07-loss.chauhankaranraj
+- opf07-loss.guimou
+- opf07-loss.hemajv
+- opf07-loss.oindrillac
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-loss.openshift-operators-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+users: []
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-loss.openshift-operators-view
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+users:
+- opf07-loss.bryonbaker
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-loss.pachyderm-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+users:
+- opf07-loss.caldeirav
+- opf07-loss.erikerlandson
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-loss.seldon-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+users:
+- opf07-loss.chauhankaranraj
+- opf07-loss.oindrillac
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-loss.sostrades
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+users:
+- opf07-loss.sostrades-cedricq-garrido
+- opf07-loss.sostrades-dpeltre
+- opf07-loss.sostrades-mariemorere
+- opf07-loss.sostrades-matthieu-meaux
+- opf07-loss.sostrades-pjbarjhoux
+- opf07-loss.sostrades-radouanbouadel
+- opf07-loss.sostrades-tchevalier
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-odh-jupyterhub
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  - endpoints
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-odh-superset
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  - endpoints
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-odh-trino
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  - endpoints
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-opendatahub-operator
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  - endpoints
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-opf-monitoring
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  - endpoints
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-acme-operator
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-dex
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-dex-secondary
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-external-secrets-operator
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-fybrik
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-fybrik-applications
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.fybrik
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-fybrik
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-fybrik-blueprints
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.fybrik
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-fybrik
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-fybrik-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.fybrik
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-inception-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-inception
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.inception-admins
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-kafka-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-kafka
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.kafka-admins
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-kepler-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-kepler-monitoring
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.kepler-admins
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-kubeflow-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-kubeflow
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.kubeflow-admin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-kubeflow
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-kafka-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-markets-svc-dev
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.kafka-admins
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-odh
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-odh-jupyterhub
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.odh-admin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-odh-jupyterhub
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prometheus-monitoring
+subjects:
+- kind: ServiceAccount
+  name: prometheus-k8s
+  namespace: opf07-loss-opf-monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-odh
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-odh-seldon
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.odh-admin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-seldon-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-odh-seldon
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.seldon-admin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-odh
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-odh-superset
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.odh-admin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-odh-superset
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prometheus-monitoring
+subjects:
+- kind: ServiceAccount
+  name: prometheus-k8s
+  namespace: opf07-loss-opf-monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-odh
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-odh-trino
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.odh-admin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-odh-trino
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prometheus-monitoring
+subjects:
+- kind: ServiceAccount
+  name: prometheus-k8s
+  namespace: opf07-loss-opf-monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-odh
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-opendatahub-operator
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.odh-admin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-opendatahub-operator
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prometheus-monitoring
+subjects:
+- kind: ServiceAccount
+  name: prometheus-k8s
+  namespace: opf07-loss-opf-monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-openmetadata-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-openmetadata
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.openmetadata-admins
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-openmetadata
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-openshift-operators-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-openshift-operators
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.openshift-operators-admin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-edit-ocp-pipelines-sre
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-openshift-operators
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.edit
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.ocp-pipelines-sre
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-view-openshift-operators-view
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-openshift-operators
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.view
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.openshift-operators-view
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-thoth-devops
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-openshift-pipelines
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.thoth-devops
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-edit-ocp-pipelines-sre
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-openshift-pipelines
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.edit
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.ocp-pipelines-sre
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-odh
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-opf-monitoring
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.odh-admin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-opf-monitoring
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-view-data-science
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-opf-monitoring
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.view
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.data-science
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-opf-monitoring
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prometheus-monitoring
+subjects:
+- kind: ServiceAccount
+  name: prometheus-k8s
+  namespace: opf07-loss-opf-monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-pachyderm-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-pachyderm
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.pachyderm-admins
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-reloader
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-service-catalog-k8s-plugin
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-sostrades
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-loss
+  namespace: opf07-loss-sostrades
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-loss.sostrades

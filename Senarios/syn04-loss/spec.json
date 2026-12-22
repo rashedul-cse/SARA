@@ -1,0 +1,21 @@
+{
+ "id": "syn04-loss",
+ "source": "synthetic",
+ "kind": "loss",
+ "policy": "current",
+ "note": "",
+ "lost": [
+  "ClusterRole/-/syn04-loss.view-ext0",
+  "ClusterRole/-/syn04-loss.view-ext1",
+  "Role/syn04-loss-team1/team1-role1",
+  "Role/syn04-loss-team2/team2-role2",
+  "RoleBinding/syn04-loss-team0/team0-role1",
+  "RoleBinding/syn04-loss-team1/team1-role3",
+  "RoleBinding/syn04-loss-team2/team2-role1"
+ ],
+ "corrupted": [],
+ "rollback": [],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": []
+}

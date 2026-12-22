@@ -1,0 +1,42 @@
+{
+ "id": "opf07-loss",
+ "source": "operate-first:osc__osc-cl2:2022-10-01->2022-11-01",
+ "kind": "loss",
+ "policy": "current",
+ "note": "",
+ "lost": [
+  "ClusterRole/-/opf07-loss.pytorchjobs-create-aggregate-to-admin",
+  "ClusterRoleBinding/-/opf07-loss.fybrik-admin-crb",
+  "ClusterRoleBinding/-/opf07-loss.opendatahub-operator",
+  "ClusterRoleBinding/-/opf07-loss.self-provisioners",
+  "Group/-/opf07-loss.grafana-editor",
+  "Group/-/opf07-loss.grafana-viewer",
+  "Group/-/opf07-loss.openshift-operators-admin",
+  "Group/-/opf07-loss.openshift-operators-view",
+  "Group/-/opf07-loss.sostrades",
+  "Role/opf07-loss-odh-superset/prometheus-monitoring",
+  "Role/opf07-loss-opendatahub-operator/prometheus-monitoring",
+  "Role/opf07-loss-opf-monitoring/prometheus-monitoring",
+  "RoleBinding/opf07-loss-odh-jupyterhub/namespace-admin-odh",
+  "RoleBinding/opf07-loss-odh-superset/namespace-admin-odh",
+  "RoleBinding/opf07-loss-odh-superset/prometheus-monitoring",
+  "RoleBinding/opf07-loss-odh-trino/prometheus-monitoring",
+  "RoleBinding/opf07-loss-openshift-operators/namespace-view-openshift-operators-view",
+  "RoleBinding/opf07-loss-openshift-pipelines/namespace-admin-thoth-devops",
+  "RoleBinding/opf07-loss-opf-monitoring/prometheus-monitoring",
+  "RoleBinding/opf07-loss-reloader/namespace-admin-operate-first"
+ ],
+ "corrupted": [],
+ "rollback": [],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": [
+  "sara-builtin.admin",
+  "sara-builtin.cluster-admin",
+  "sara-builtin.cluster-reader",
+  "sara-builtin.edit",
+  "sara-builtin.self-provisioner",
+  "sara-builtin.system:auth-delegator",
+  "sara-builtin.view"
+ ]
+}

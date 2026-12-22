@@ -1,0 +1,571 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: syn01-loss.platform-view
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+rules: []
+aggregationRule:
+  clusterRoleSelectors:
+  - matchLabels:
+      sara.test/syn01-loss-aggregate-to-platform-view: 'true'
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: syn01-loss.view-ext0
+  labels:
+    sara.test/syn01-loss-aggregate-to-platform-view: 'true'
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - deployments
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: syn01-loss.view-ext1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: syn01-loss.view-ext2
+  labels:
+    sara.test/syn01-loss-aggregate-to-platform-view: 'true'
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  - invoices
+  - pvcs
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: syn01-loss.platform-view
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: syn01-loss.platform-view
+subjects:
+- kind: User
+  name: syn01-loss.u03
+- kind: User
+  name: syn01-loss.u06
+- kind: User
+  name: syn01-loss.u11
+- kind: User
+  name: syn01-loss.u16
+- kind: User
+  name: syn01-loss.u20
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team0-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team0
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  - reports
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team0-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team0
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - jobs
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team0-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team0
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - secrets
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team0-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team0
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - secrets
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team1-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team1
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team1-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team1
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pvcs
+  - pods
+  - invoices
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team1-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team1
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - ingresses
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team1-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team1
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  - reports
+  - invoices
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team2-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team2
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - deployments
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team2-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team2
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - deployments
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team2-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team2
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pvcs
+  - reports
+  - ingresses
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: team2-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team2
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - reports
+  - ingresses
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team0-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team0
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team0-role0
+subjects:
+- kind: User
+  name: syn01-loss.u04
+- kind: User
+  name: syn01-loss.u09
+- kind: User
+  name: syn01-loss.u15
+- kind: User
+  name: syn01-loss.u17
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team0-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team0
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team0-role1
+subjects:
+- kind: User
+  name: syn01-loss.u09
+- kind: User
+  name: syn01-loss.u13
+- kind: User
+  name: syn01-loss.u14
+- kind: User
+  name: syn01-loss.u15
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team0-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team0
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team0-role2
+subjects:
+- kind: User
+  name: syn01-loss.u04
+- kind: User
+  name: syn01-loss.u14
+- kind: User
+  name: syn01-loss.u15
+- kind: User
+  name: syn01-loss.u17
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team0-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team0
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team0-role3
+subjects:
+- kind: User
+  name: syn01-loss.u15
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team1-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team1
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team1-role0
+subjects:
+- kind: User
+  name: syn01-loss.u01
+- kind: User
+  name: syn01-loss.u07
+- kind: User
+  name: syn01-loss.u11
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team1-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team1
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team1-role1
+subjects:
+- kind: User
+  name: syn01-loss.u00
+- kind: User
+  name: syn01-loss.u11
+- kind: User
+  name: syn01-loss.u18
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team1-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team1
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team1-role2
+subjects:
+- kind: User
+  name: syn01-loss.u01
+- kind: User
+  name: syn01-loss.u03
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team1-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team1
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team1-role3
+subjects:
+- kind: User
+  name: syn01-loss.u07
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team2-role0
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team2
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team2-role0
+subjects:
+- kind: User
+  name: syn01-loss.u20
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team2-role1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team2
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team2-role1
+subjects:
+- kind: User
+  name: syn01-loss.u08
+- kind: User
+  name: syn01-loss.u10
+- kind: User
+  name: syn01-loss.u19
+- kind: User
+  name: syn01-loss.u20
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team2-role2
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team2
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team2-role2
+subjects:
+- kind: User
+  name: syn01-loss.u19
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: team2-role3
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: syn01-loss
+  namespace: syn01-loss-team2
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: team2-role3
+subjects:
+- kind: User
+  name: syn01-loss.u08
+- kind: User
+  name: syn01-loss.u10
+- kind: User
+  name: syn01-loss.u19
+- kind: User
+  name: syn01-loss.u20

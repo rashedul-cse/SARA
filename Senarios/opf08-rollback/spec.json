@@ -1,0 +1,37 @@
+{
+ "id": "opf08-rollback",
+ "source": "operate-first:moc__zero:2021-06-01->2021-12-01",
+ "kind": "rollback",
+ "policy": "union",
+ "note": "",
+ "lost": [],
+ "corrupted": [],
+ "rollback": [
+  "Group/-/opf08-rollback.apicurio",
+  "Group/-/opf08-rollback.cluster-admins",
+  "Group/-/opf08-rollback.cnv-testing",
+  "Group/-/opf08-rollback.data-science",
+  "Group/-/opf08-rollback.pulp",
+  "Group/-/opf08-rollback.ray",
+  "Group/-/opf08-rollback.rekor",
+  "Group/-/opf08-rollback.sa-dach",
+  "Group/-/opf08-rollback.sdap-mslsp",
+  "Group/-/opf08-rollback.sigstore",
+  "Group/-/opf08-rollback.team-pixel",
+  "Group/-/opf08-rollback.thoth-devops",
+  "Group/-/opf08-rollback.workshops"
+ ],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": [
+  "sara-builtin.admin",
+  "sara-builtin.cluster-admin",
+  "sara-builtin.cluster-monitoring-view",
+  "sara-builtin.cluster-reader",
+  "sara-builtin.edit",
+  "sara-builtin.self-provisioner",
+  "sara-builtin.system:openshift:scc:anyuid",
+  "sara-builtin.system:openshift:scc:privileged",
+  "sara-builtin.view"
+ ]
+}

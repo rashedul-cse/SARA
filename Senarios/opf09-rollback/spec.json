@@ -1,0 +1,31 @@
+{
+ "id": "opf09-rollback",
+ "source": "operate-first:moc__infra:2023-01-01->2023-04-01",
+ "kind": "rollback",
+ "policy": "union",
+ "note": "",
+ "lost": [],
+ "corrupted": [],
+ "rollback": [
+  "ClusterRole/-/opf09-rollback.service-catalog-k8s-plugin-acm",
+  "ClusterRoleBinding/-/opf09-rollback.klusterletaddonconfig-editor",
+  "ClusterRoleBinding/-/opf09-rollback.self-provisioners",
+  "Group/-/opf09-rollback.argocd-admins"
+ ],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": [
+  "sara-builtin.admin",
+  "sara-builtin.cluster-admin",
+  "sara-builtin.cluster-monitoring-view",
+  "sara-builtin.cluster-reader",
+  "sara-builtin.open-cluster-management:admin:osc-cl1",
+  "sara-builtin.open-cluster-management:managedclusterset:admin:drvbw",
+  "sara-builtin.open-cluster-management:managedclusterset:admin:octo-ushift-dev",
+  "sara-builtin.open-cluster-management:managedclusterset:admin:osc",
+  "sara-builtin.self-provisioner",
+  "sara-builtin.system:auth-delegator",
+  "sara-builtin.system:openshift:scc:restricted-seccomp",
+  "sara-builtin.view"
+ ]
+}

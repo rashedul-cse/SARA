@@ -1,0 +1,21 @@
+{
+ "id": "syn05-loss",
+ "source": "synthetic",
+ "kind": "loss",
+ "policy": "current",
+ "note": "",
+ "lost": [
+  "Role/syn05-loss-team1/team1-role2",
+  "Role/syn05-loss-team1/team1-role3",
+  "Role/syn05-loss-team2/team2-role2",
+  "RoleBinding/syn05-loss-team0/team0-role0",
+  "RoleBinding/syn05-loss-team0/team0-role2",
+  "RoleBinding/syn05-loss-team2/team2-role1",
+  "RoleBinding/syn05-loss-team2/team2-role2"
+ ],
+ "corrupted": [],
+ "rollback": [],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": []
+}

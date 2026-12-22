@@ -1,0 +1,1596 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf07-rollback.acme-operator
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+rules:
+- apiGroups:
+  - route.openshift.io
+  resources:
+  - routes
+  verbs:
+  - create
+  - get
+  - list
+  - watch
+  - update
+  - patch
+  - delete
+  - deletecollection
+- apiGroups:
+  - route.openshift.io
+  resources:
+  - routes/custom-host
+  verbs:
+  - create
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  - services
+  - secrets
+  verbs:
+  - create
+  - get
+  - list
+  - watch
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ''
+  resources:
+  - events
+  verbs:
+  - create
+  - update
+  - patch
+- apiGroups:
+  - ''
+  resources:
+  - limitranges
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apps
+  resources:
+  - replicasets
+  verbs:
+  - create
+  - get
+  - list
+  - watch
+  - update
+  - patch
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf07-rollback.fybrik-admin-cr
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+rules:
+- apiGroups:
+  - app.fybrik.io
+  resources:
+  - fybrikapplications
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - app.fybrik.io
+  resources:
+  - fybrikapplications/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - motion.fybrik.io
+  resources:
+  - streamtransfers
+  - streamtransfers/finalizers
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - motion.fybrik.io
+  resources:
+  - streamtransfers/status
+  verbs:
+  - get
+  - update
+  - patch
+- apiGroups:
+  - motion.fybrik.io
+  resources:
+  - batchtransfers
+  - batchtransfers/finalizers
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - motion.fybrik.io
+  resources:
+  - batchtransfers/status
+  verbs:
+  - get
+  - update
+  - patch
+- apiGroups:
+  - app.fybrik.io
+  resources:
+  - blueprints
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - app.fybrik.io
+  resources:
+  - blueprints/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - app.fybrik.io
+  resources:
+  - plotters
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - app.fybrik.io
+  resources:
+  - plotters/status
+  verbs:
+  - get
+  - patch
+  - update
+- apiGroups:
+  - app.fybrik.io
+  resources:
+  - fybrikstorageaccounts
+  - fybrikmodules
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - katalog.fybrik.io
+  resources:
+  - assets
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+  - deletecollection
+- apiGroups:
+  - com.ie.ibm.hpsys
+  resources:
+  - datasets
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf07-rollback.kepler-clusterrole
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - nodes/metrics
+  - nodes/proxy
+  - nodes/stats
+  verbs:
+  - get
+  - watch
+  - list
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf07-rollback.opendatahub-operator
+  labels:
+    sara.test/opf07-rollback-kubernetes.io-bootstrapping: rbac-defaults
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+rules:
+- apiGroups:
+  - '*'
+  resources:
+  - '*'
+  verbs:
+  - '*'
+- nonResourceURLs:
+  - '*'
+  verbs:
+  - '*'
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf07-rollback.pytorchjobs-create-aggregate-to-admin
+  labels:
+    sara.test/opf07-rollback-rbac.authorization.k8s.io-aggregate-to-admin: 'true'
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+rules:
+- apiGroups:
+  - kubeflow.org
+  resources:
+  - pytorchjobs
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf07-rollback.reloader-reloader-role
+  labels:
+    sara.test/opf07-rollback-app: reloader-reloader
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - secrets
+  - configmaps
+  verbs:
+  - list
+  - get
+  - watch
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  - daemonsets
+  - statefulsets
+  verbs:
+  - list
+  - get
+  - update
+  - patch
+- apiGroups:
+  - extensions
+  resources:
+  - deployments
+  - daemonsets
+  verbs:
+  - list
+  - get
+  - update
+  - patch
+- apiGroups:
+  - apps.openshift.io
+  resources:
+  - deploymentconfigs
+  verbs:
+  - list
+  - get
+  - update
+  - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf07-rollback.service-catalog-k8s-plugin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  - services
+  - configmaps
+  verbs:
+  - get
+  - watch
+  - list
+- apiGroups:
+  - metrics.k8s.io
+  resources:
+  - pods
+  verbs:
+  - get
+  - watch
+  - list
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  - replicasets
+  - statefulsets
+  verbs:
+  - get
+  - watch
+  - list
+- apiGroups:
+  - autoscaling
+  resources:
+  - horizontalpodautoscalers
+  verbs:
+  - get
+  - watch
+  - list
+- apiGroups:
+  - networking.k8s.io
+  resources:
+  - ingresses
+  verbs:
+  - get
+  - watch
+  - list
+- apiGroups:
+  - batch
+  resources:
+  - jobs
+  - cronjobs
+  verbs:
+  - get
+  - watch
+  - list
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf07-rollback.strimzi-aggregate-to-admin
+  labels:
+    sara.test/opf07-rollback-rbac.authorization.k8s.io-aggregate-to-admin: 'true'
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+rules:
+- apiGroups:
+  - kafka.strimzi.io
+  resources:
+  - kafkabridges
+  - kafkaconnectors
+  - kafkaconnects
+  - kafkamirrormaker2s
+  - kafkamirrormakers
+  - kafkarebalances
+  - kafkas
+  - kafkatopics
+  - kafkausers
+  verbs:
+  - create
+  - delete
+  - deletecollection
+  - get
+  - list
+  - patch
+  - update
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf07-rollback.acme-operator
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opf07-rollback.acme-operator
+subjects:
+- kind: ServiceAccount
+  name: openshift-acme
+  namespace: opf07-rollback-acme-operator
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf07-rollback.cluster-admins-rb
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.cluster-admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.cluster-admins
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf07-rollback.cluster-readers
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.cluster-reader
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.system:cluster-readers
+- kind: Group
+  name: opf07-rollback.cluster-readers
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf07-rollback.eso-tokenreview
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.system:auth-delegator
+subjects:
+- kind: ServiceAccount
+  name: eso-vault-auth
+  namespace: opf07-rollback-external-secrets-operator
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf07-rollback.fybrik-admin-crb
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opf07-rollback.fybrik-admin-cr
+subjects:
+- kind: ServiceAccount
+  name: manager
+  namespace: opf07-rollback-fybrik-system
+- kind: Group
+  name: opf07-rollback.fybrik
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf07-rollback.k8s-annotations-exporter
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.cluster-reader
+subjects:
+- kind: ServiceAccount
+  name: k8s-annotations-exporter
+  namespace: opf07-rollback-opf-monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf07-rollback.kepler-clusterrole-binding
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opf07-rollback.kepler-clusterrole
+subjects:
+- kind: ServiceAccount
+  name: kepler-sa
+  namespace: opf07-rollback-kepler-monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf07-rollback.opendatahub-operator
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opf07-rollback.opendatahub-operator
+subjects:
+- kind: ServiceAccount
+  name: opendatahub-operator
+  namespace: opf07-rollback-opendatahub-operator
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf07-rollback.reloader-reloader-role-binding
+  labels:
+    sara.test/opf07-rollback-app: reloader-reloader
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opf07-rollback.reloader-reloader-role
+subjects:
+- kind: ServiceAccount
+  name: reloader-reloader
+  namespace: opf07-rollback-reloader
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf07-rollback.self-provisioners
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.self-provisioner
+subjects: []
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf07-rollback.service-catalog-k8s-plugin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opf07-rollback.service-catalog-k8s-plugin
+subjects:
+- kind: ServiceAccount
+  name: service-catalog-k8s-plugin
+  namespace: opf07-rollback-service-catalog-k8s-plugin
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-rollback.cluster-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+users:
+- opf07-rollback.Gregory-Pereira
+- opf07-rollback.HumairAK
+- opf07-rollback.MightyNerdEric
+- opf07-rollback.erikerlandson
+- opf07-rollback.harshad16
+- opf07-rollback.hukhan
+- opf07-rollback.mmikhail
+- opf07-rollback.redmikhail
+- opf07-rollback.rynofinn
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-rollback.cluster-readers
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+users:
+- opf07-rollback.MightyNerdEric
+- opf07-rollback.rootfs
+- opf07-rollback.rynofinn
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-rollback.fybrik
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+users:
+- opf07-rollback.Mohammad-nassar10
+- opf07-rollback.eletonia
+- opf07-rollback.flora177
+- opf07-rollback.michaelfactor
+- opf07-rollback.revit13
+- opf07-rollback.roee88
+- opf07-rollback.ronenkat
+- opf07-rollback.roytman
+- opf07-rollback.shlomitk1
+- opf07-rollback.simanadler
+- opf07-rollback.tomersolomon1
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-rollback.grafana-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+users: []
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-rollback.grafana-editor
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+users:
+- opf07-rollback.caldeirav
+- opf07-rollback.husky-parul
+- opf07-rollback.rootfs
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-rollback.grafana-viewer
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+users:
+- opf07-rollback.riekrh
+- opf07-rollback.roastdeer
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-rollback.inception-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+users:
+- opf07-rollback.MightyNerdEric
+- opf07-rollback.rynofinn
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-rollback.kafka-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+users:
+- opf07-rollback.bryonbaker
+- opf07-rollback.caldeirav
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-rollback.kepler-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+users:
+- opf07-rollback.caldeirav
+- opf07-rollback.husky-parul
+- opf07-rollback.rootfs
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-rollback.kubeflow-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+users:
+- opf07-rollback.Shreyanand
+- opf07-rollback.anishasthana
+- opf07-rollback.oindrillac
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-rollback.odh-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+users:
+- opf07-rollback.4n4nd
+- opf07-rollback.Gkrumbach07
+- opf07-rollback.Gregory-Pereira
+- opf07-rollback.HumairAK
+- opf07-rollback.caldeirav
+- opf07-rollback.erikerlandson
+- opf07-rollback.harshad16
+- opf07-rollback.myeung18
+- opf07-rollback.redmikhail
+- opf07-rollback.rimolive
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-rollback.odh-users
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+users:
+- opf07-rollback.MichaelClifford
+- opf07-rollback.MichaelTiemannOSC
+- opf07-rollback.Shreyanand
+- opf07-rollback.aakankshaduggal
+- opf07-rollback.chauhankaranraj
+- opf07-rollback.guimou
+- opf07-rollback.hemajv
+- opf07-rollback.oindrillac
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-rollback.openshift-operators-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+users: []
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-rollback.openshift-operators-view
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+users:
+- opf07-rollback.bryonbaker
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-rollback.pachyderm-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+users:
+- opf07-rollback.caldeirav
+- opf07-rollback.erikerlandson
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-rollback.seldon-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+users:
+- opf07-rollback.chauhankaranraj
+- opf07-rollback.oindrillac
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf07-rollback.sostrades
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+users:
+- opf07-rollback.sostrades-cedricq-garrido
+- opf07-rollback.sostrades-dpeltre
+- opf07-rollback.sostrades-mariemorere
+- opf07-rollback.sostrades-matthieu-meaux
+- opf07-rollback.sostrades-pjbarjhoux
+- opf07-rollback.sostrades-radouanbouadel
+- opf07-rollback.sostrades-tchevalier
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-odh-jupyterhub
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  - endpoints
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-odh-superset
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  - endpoints
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-odh-trino
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  - endpoints
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-opendatahub-operator
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  - endpoints
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-opf-monitoring
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  - endpoints
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-acme-operator
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-dex
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-dex-secondary
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-external-secrets-operator
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-fybrik
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-fybrik-applications
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.fybrik
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-fybrik
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-fybrik-blueprints
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.fybrik
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-fybrik
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-fybrik-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.fybrik
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-inception-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-inception
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.inception-admins
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-kafka-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-kafka
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.kafka-admins
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-kepler-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-kepler-monitoring
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.kepler-admins
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-kubeflow-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-kubeflow
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.kubeflow-admin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-kubeflow
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-kafka-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-markets-svc-dev
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.kafka-admins
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-odh
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-odh-jupyterhub
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.odh-admin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-odh-jupyterhub
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prometheus-monitoring
+subjects:
+- kind: ServiceAccount
+  name: prometheus-k8s
+  namespace: opf07-rollback-opf-monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-odh
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-odh-seldon
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.odh-admin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-seldon-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-odh-seldon
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.seldon-admin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-odh
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-odh-superset
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.odh-admin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-odh-superset
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prometheus-monitoring
+subjects:
+- kind: ServiceAccount
+  name: prometheus-k8s
+  namespace: opf07-rollback-opf-monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-odh
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-odh-trino
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.odh-admin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-odh-trino
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prometheus-monitoring
+subjects:
+- kind: ServiceAccount
+  name: prometheus-k8s
+  namespace: opf07-rollback-opf-monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-odh
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-opendatahub-operator
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.odh-admin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-opendatahub-operator
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prometheus-monitoring
+subjects:
+- kind: ServiceAccount
+  name: prometheus-k8s
+  namespace: opf07-rollback-opf-monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-openmetadata-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-openmetadata
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.openmetadata-admins
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-openmetadata
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-openshift-operators-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-openshift-operators
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.openshift-operators-admin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-edit-ocp-pipelines-sre
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-openshift-operators
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.edit
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.ocp-pipelines-sre
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-view-openshift-operators-view
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-openshift-operators
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.view
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.openshift-operators-view
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-thoth-devops
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-openshift-pipelines
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.thoth-devops
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-edit-ocp-pipelines-sre
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-openshift-pipelines
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.edit
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.ocp-pipelines-sre
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-odh
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-opf-monitoring
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.odh-admin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-opf-monitoring
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-view-data-science
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-opf-monitoring
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.view
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.data-science
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-opf-monitoring
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prometheus-monitoring
+subjects:
+- kind: ServiceAccount
+  name: prometheus-k8s
+  namespace: opf07-rollback-opf-monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-pachyderm-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-pachyderm
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.pachyderm-admins
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-reloader
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-service-catalog-k8s-plugin
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-sostrades
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf07-rollback
+  namespace: opf07-rollback-sostrades
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf07-rollback.sostrades

@@ -1,0 +1,28 @@
+{
+ "id": "syn03-corrupt",
+ "source": "synthetic",
+ "kind": "corrupt",
+ "policy": "current",
+ "note": "",
+ "lost": [
+  "ClusterRole/-/syn03-corrupt.view-ext2",
+  "Role/syn03-corrupt-team1/team1-role2",
+  "Role/syn03-corrupt-team2/team2-role0",
+  "Role/syn03-corrupt-team2/team2-role3",
+  "RoleBinding/syn03-corrupt-team0/team0-role2",
+  "RoleBinding/syn03-corrupt-team1/team1-role0",
+  "RoleBinding/syn03-corrupt-team2/team2-role3"
+ ],
+ "corrupted": [
+  "ClusterRole/-/syn03-corrupt.platform-view",
+  "ClusterRole/-/syn03-corrupt.view-ext0",
+  "Role/syn03-corrupt-team0/team0-role3",
+  "Role/syn03-corrupt-team1/team1-role0",
+  "Role/syn03-corrupt-team2/team2-role1",
+  "RoleBinding/syn03-corrupt-team0/team0-role3"
+ ],
+ "rollback": [],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": []
+}

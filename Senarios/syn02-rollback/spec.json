@@ -1,0 +1,17 @@
+{
+ "id": "syn02-rollback",
+ "source": "synthetic",
+ "kind": "rollback",
+ "policy": "union",
+ "note": "",
+ "lost": [],
+ "corrupted": [],
+ "rollback": [
+  "Role/syn02-rollback-team0/team0-role3",
+  "RoleBinding/syn02-rollback-team1/team1-role3",
+  "RoleBinding/syn02-rollback-team2/team2-role2"
+ ],
+ "strategies": null,
+ "extra_allowed": [],
+ "builtins": []
+}

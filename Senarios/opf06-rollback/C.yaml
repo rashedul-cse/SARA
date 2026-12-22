@@ -1,0 +1,2136 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf06-rollback.acme-operator
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+rules:
+- apiGroups:
+  - route.openshift.io
+  resources:
+  - routes
+  verbs:
+  - create
+  - get
+  - list
+  - watch
+  - update
+  - patch
+  - delete
+  - deletecollection
+- apiGroups:
+  - route.openshift.io
+  resources:
+  - routes/custom-host
+  verbs:
+  - create
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  - services
+  - secrets
+  verbs:
+  - create
+  - get
+  - list
+  - watch
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ''
+  resources:
+  - events
+  verbs:
+  - create
+  - update
+  - patch
+- apiGroups:
+  - ''
+  resources:
+  - limitranges
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - apps
+  resources:
+  - replicasets
+  verbs:
+  - create
+  - get
+  - list
+  - watch
+  - update
+  - patch
+  - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf06-rollback.apirequest-count-read-cr
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+rules:
+- apiGroups:
+  - apiserver.openshift.io
+  resources:
+  - apirequestcounts
+  verbs:
+  - get
+  - watch
+  - list
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf06-rollback.events-aggregate-to-edit
+  labels:
+    sara.test/opf06-rollback-rbac.authorization.k8s.io-aggregate-to-edit: 'true'
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - events
+  verbs:
+  - create
+  - delete
+  - deletecollection
+  - patch
+  - update
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf06-rollback.klusterletaddonconfig-editor
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+rules:
+- apiGroups:
+  - agent.open-cluster-management.io/v1
+  resources:
+  - klusterletaddonconfigs
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf06-rollback.service-catalog-k8s-plugin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - pods
+  - services
+  - configmaps
+  - limitranges
+  verbs:
+  - get
+  - watch
+  - list
+- apiGroups:
+  - metrics.k8s.io
+  resources:
+  - pods
+  verbs:
+  - get
+  - watch
+  - list
+- apiGroups:
+  - apps
+  resources:
+  - daemonsets
+  - deployments
+  - replicasets
+  - statefulsets
+  verbs:
+  - get
+  - watch
+  - list
+- apiGroups:
+  - autoscaling
+  resources:
+  - horizontalpodautoscalers
+  verbs:
+  - get
+  - watch
+  - list
+- apiGroups:
+  - networking.k8s.io
+  resources:
+  - ingresses
+  verbs:
+  - get
+  - watch
+  - list
+- apiGroups:
+  - batch
+  resources:
+  - jobs
+  - cronjobs
+  verbs:
+  - get
+  - watch
+  - list
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: opf06-rollback.service-catalog-k8s-plugin-acm
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+rules:
+- apiGroups:
+  - cluster.open-cluster-management.io
+  resources:
+  - managedclusters
+  verbs:
+  - get
+  - watch
+  - list
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-rollback.acme-operator
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opf06-rollback.acme-operator
+subjects:
+- kind: ServiceAccount
+  name: openshift-acme
+  namespace: opf06-rollback-acme-operator
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-rollback.apirequest-count-read-crb
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opf06-rollback.apirequest-count-read-cr
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.sre
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-rollback.cluster-admins-rb
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.cluster-admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.cluster-admins
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-rollback.eso-tokenreview
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.system:auth-delegator
+subjects:
+- kind: ServiceAccount
+  name: eso-vault-auth
+  namespace: opf06-rollback-external-secrets-operator
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-rollback.k8s-annotations-exporter
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.cluster-reader
+subjects:
+- kind: ServiceAccount
+  name: k8s-annotations-exporter
+  namespace: opf06-rollback-opf-monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-rollback.klusterletaddonconfig-editor
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opf06-rollback.klusterletaddonconfig-editor
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.octo-ushift-dev
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.osc-admins
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.drvbw
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-rollback.open-cluster-management:admin:osc-cl1
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.open-cluster-management:admin:osc-cl1
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.osc-admins
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-rollback.open-cluster-management:managedclusterset:admin:drvbw
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.open-cluster-management:managedclusterset:admin:drvbw
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.drvbw
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-rollback.open-cluster-management:managedclusterset:admin:octo-ushift-dev
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.open-cluster-management:managedclusterset:admin:octo-ushift-dev
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.octo-ushift-dev
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-rollback.open-cluster-management:managedclusterset:admin:osc
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.open-cluster-management:managedclusterset:admin:osc
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.osc-admins
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-rollback.opf-monitoring-grafana-cluster-view
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.cluster-monitoring-view
+subjects:
+- kind: ServiceAccount
+  name: grafana-serviceaccount
+  namespace: opf06-rollback-opf-monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-rollback.opf-vault-server-binding
+  labels:
+    sara.test/opf06-rollback-app.kubernetes.io-instance: opf
+    sara.test/opf06-rollback-app.kubernetes.io-managed-by: Helm
+    sara.test/opf06-rollback-app.kubernetes.io-name: vault
+    sara.test/opf06-rollback-helm.sh-chart: vault-0.18.0
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.system:auth-delegator
+subjects:
+- kind: ServiceAccount
+  name: opf-vault
+  namespace: opf06-rollback-vault
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-rollback.self-provisioners
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.self-provisioner
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.octo-ushift-dev
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.osc-admins
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.drvbw
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-rollback.service-catalog-k8s-plugin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opf06-rollback.service-catalog-k8s-plugin
+subjects:
+- kind: ServiceAccount
+  name: service-catalog-k8s-plugin
+  namespace: opf06-rollback-service-catalog-k8s-plugin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-rollback.service-catalog-k8s-plugin-acm
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: opf06-rollback.service-catalog-k8s-plugin-acm
+subjects:
+- kind: ServiceAccount
+  name: service-catalog-k8s-plugin
+  namespace: opf06-rollback-service-catalog-k8s-plugin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-rollback.service-catalog-prometheus-plugin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.cluster-monitoring-view
+subjects:
+- kind: ServiceAccount
+  name: service-catalog-prometheus-plugin
+  namespace: opf06-rollback-default
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: opf06-rollback.sre
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.cluster-reader
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.sre
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.ocp-pipelines-sre
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.adoptium
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.tellison
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.ai-services
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.Jooho
+- opf06-rollback.anishasthana
+- opf06-rollback.gmfrasca
+- opf06-rollback.jooho
+- opf06-rollback.rimolive
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.ai4cloudops
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.mtoslalibu
+- opf06-rollback.syedmohdqasim
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.aiops-tools-workshop-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.HumairAK
+- opf06-rollback.aakankshaduggal
+- opf06-rollback.cdolfi
+- opf06-rollback.oindrillac
+- opf06-rollback.suppathak
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.apex
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.dave-tucker
+- opf06-rollback.nerdalert
+- opf06-rollback.russellb
+- opf06-rollback.vishnoianil
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.apicurio
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.EricWittmann
+- opf06-rollback.andreaTP
+- opf06-rollback.carlesarnal
+- opf06-rollback.ericwittmann
+- opf06-rollback.jsenko
+- opf06-rollback.paoloantinori
+- opf06-rollback.riprasad
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.argocd-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.4n4nd
+- opf06-rollback.Gregory-Pereira
+- opf06-rollback.HumairAK
+- opf06-rollback.SamoKopecky
+- opf06-rollback.anishasthana
+- opf06-rollback.durandom
+- opf06-rollback.dystewart
+- opf06-rollback.gregory-pereira
+- opf06-rollback.harshad16
+- opf06-rollback.humairak
+- opf06-rollback.larsks
+- opf06-rollback.naved001
+- opf06-rollback.tumido
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.argocd-readonly
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.GeoEducator
+- opf06-rollback.Gkrumbach07
+- opf06-rollback.JaimeMagiera
+- opf06-rollback.LorbusChris
+- opf06-rollback.aleskandro
+- opf06-rollback.bdlink
+- opf06-rollback.binnes
+- opf06-rollback.cgwalters
+- opf06-rollback.cheesesashimi
+- opf06-rollback.dmueller2001
+- opf06-rollback.gkrumbach07
+- opf06-rollback.larsks
+- opf06-rollback.lmzuccarelli
+- opf06-rollback.margarethaley
+- opf06-rollback.naved001
+- opf06-rollback.ravitejamanepalli
+- opf06-rollback.rbo
+- opf06-rollback.sandrobonazzola
+- opf06-rollback.sherine-k
+- opf06-rollback.travier
+- opf06-rollback.vrutkovs
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.b4mad
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.Alex-exe-dev
+- opf06-rollback.durandom
+- opf06-rollback.goern
+- opf06-rollback.ppatierno
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.boatroackers
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.husky-parul
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.boston-university-redhat
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.anlianni
+- opf06-rollback.computate
+- opf06-rollback.salomonw
+- opf06-rollback.yqchenn
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.bu-cs-book-dev
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.abirami-dhayalan
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.ccx
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.Sergey1011010
+- opf06-rollback.natiiix
+- opf06-rollback.rluders
+- opf06-rollback.sergey1011010
+- opf06-rollback.tremes
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.chi-rhug
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.preska
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.chris-project
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.bretmullinix
+- opf06-rollback.ejsa13
+- opf06-rollback.jennydaman
+- opf06-rollback.mairin
+- opf06-rollback.rudolphpienaar
+- opf06-rollback.veniceofcode
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.cluster-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.4n4nd
+- opf06-rollback.Gregory-Pereira
+- opf06-rollback.HumairAK
+- opf06-rollback.KevinFCormier
+- opf06-rollback.cdoan1
+- opf06-rollback.durandom
+- opf06-rollback.dystewart
+- opf06-rollback.gregory-pereira
+- opf06-rollback.harshad16
+- opf06-rollback.humairak
+- opf06-rollback.kevinfcormier
+- opf06-rollback.larsks
+- opf06-rollback.naved001
+- opf06-rollback.rob-baron
+- opf06-rollback.tumido
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.cluster-as-a-service
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.jelkosz
+- opf06-rollback.rawagner
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.cnv-testing
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.dankenigsberg
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.codait-advo
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.ptitzler
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.copilot-ops
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.RobotSail
+- opf06-rollback.cooktheryan
+- opf06-rollback.djach7
+- opf06-rollback.guymguym
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.curator
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.AvRajath
+- opf06-rollback.ajinkyababar
+- opf06-rollback.avrajath
+- opf06-rollback.gagansk
+- opf06-rollback.leihchen
+- opf06-rollback.matankb
+- opf06-rollback.skanthed
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.data-science
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.MichaelClifford
+- opf06-rollback.SankBad
+- opf06-rollback.Shreyanand
+- opf06-rollback.aakankshaduggal
+- opf06-rollback.antter
+- opf06-rollback.chauhankaranraj
+- opf06-rollback.codificat
+- opf06-rollback.durandom
+- opf06-rollback.goern
+- opf06-rollback.michaelclifford
+- opf06-rollback.oindrillac
+- opf06-rollback.pacospace
+- opf06-rollback.sankbad
+- opf06-rollback.schwesig
+- opf06-rollback.shreyanand
+- opf06-rollback.suppathak
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.debezium
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.gunnarmorling
+- opf06-rollback.indraraj
+- opf06-rollback.mdrillin
+- opf06-rollback.rk3rn3r
+- opf06-rollback.uidoyen
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.demolab_team
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.veniceofcode
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.drvbw
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.rh-tmichels
+- opf06-rollback.tgau
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.eldritch-team13
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.EldritchJS
+- opf06-rollback.eldritchjs
+- opf06-rollback.wjs3
+- opf06-rollback.wtheisen
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.emea-sa
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.mamurak
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.emporous-devs
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.afflom
+- opf06-rollback.d10n
+- opf06-rollback.jflowers
+- opf06-rollback.jpower432
+- opf06-rollback.sabre1041
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.enterprise-neurosystem
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.erikerlandson
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.esi-project
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.DanNiESh
+- opf06-rollback.betaredex
+- opf06-rollback.danniesh
+- opf06-rollback.larsks
+- opf06-rollback.ljmcgann
+- opf06-rollback.naved001
+- opf06-rollback.tzumainn
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.fde
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.Gkrumbach07
+- opf06-rollback.gkrumbach07
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.fedora
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.mattdm
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.fybrik
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.Mohammad-nassar10
+- opf06-rollback.eletonia
+- opf06-rollback.flora177
+- opf06-rollback.michaelfactor
+- opf06-rollback.revit13
+- opf06-rollback.roee88
+- opf06-rollback.ronenkat
+- opf06-rollback.roytman
+- opf06-rollback.shlomitk1
+- opf06-rollback.simanadler
+- opf06-rollback.tomersolomon1
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.gingersnap
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.dpanshug
+- opf06-rollback.fax4ever
+- opf06-rollback.jabolina
+- opf06-rollback.karesti
+- opf06-rollback.pminz
+- opf06-rollback.pruivo
+- opf06-rollback.rigazilla
+- opf06-rollback.ryanemerson
+- opf06-rollback.tristantarrant
+- opf06-rollback.wburns
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.grafana-editor
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.SuJingyu111
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.grafana-viewer
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.riekrh
+- opf06-rollback.roastdeer
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.highlander
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.guimou
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.jetsons
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.3rikas
+- opf06-rollback.jokvar
+- opf06-rollback.theoem
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.kaoto
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.Delawen
+- opf06-rollback.kahboom
+- opf06-rollback.lhein
+- opf06-rollback.mmelko
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.kepler-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.caldeirav
+- opf06-rollback.husky-parul
+- opf06-rollback.rootfs
+- opf06-rollback.sallyom
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.klusterletaddonconfig-editors
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.oglok
+- opf06-rollback.redmikhail
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.kruize
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.chandrams
+- opf06-rollback.dinogun
+- opf06-rollback.khansaad
+- opf06-rollback.kusumachalasani
+- opf06-rollback.rbadagandi
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.lab-cicd
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.acidonper
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.logs-insights
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.yrobla
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.manageiq
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.Fryguy
+- opf06-rollback.agrare
+- opf06-rollback.bdunne
+- opf06-rollback.chessbyte
+- opf06-rollback.fryguy
+- opf06-rollback.jrafanie
+- opf06-rollback.kbrock
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.multinode-demo
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.heyselbi
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.mwperf
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.barreiro
+- opf06-rollback.jesperpedersen
+- opf06-rollback.johnaohara
+- opf06-rollback.rvansa
+- opf06-rollback.stalep
+- opf06-rollback.whitingjr
+- opf06-rollback.willr3
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.neu-students
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.TheGreymanShow
+- opf06-rollback.apoorvam
+- opf06-rollback.laxmisravyarudraraju
+- opf06-rollback.sindhuvahinis
+- opf06-rollback.slntpts
+- opf06-rollback.thegreymanshow
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.ocp-pipelines-sre
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.vdemeester
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.octo-et-platform
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.RobotSail
+- opf06-rollback.cooktheryan
+- opf06-rollback.djach7
+- opf06-rollback.guymguym
+- opf06-rollback.jsawaya
+- opf06-rollback.sallyom
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.octo-et-security
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.lukehinds
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.octo-otel-dev
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.husky-parul
+- opf06-rollback.mubariskhan96
+- opf06-rollback.sallyom
+- opf06-rollback.screeley44
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.octo-training-model
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.MichaelClifford
+- opf06-rollback.TreeinRandomForest
+- opf06-rollback.codificat
+- opf06-rollback.cooktheryan
+- opf06-rollback.jimcadden
+- opf06-rollback.michaelclifford
+- opf06-rollback.mpeters
+- opf06-rollback.oglok
+- opf06-rollback.screeley44
+- opf06-rollback.treeinrandomforest
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.octo-ushift-dev
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.MichaelClifford
+- opf06-rollback.TreeinRandomForest
+- opf06-rollback.codificat
+- opf06-rollback.cooktheryan
+- opf06-rollback.fzdarsky
+- opf06-rollback.jimcadden
+- opf06-rollback.michaelclifford
+- opf06-rollback.oglok
+- opf06-rollback.screeley44
+- opf06-rollback.treeinrandomforest
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.odh-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.HumairAK
+- opf06-rollback.LaVLaS
+- opf06-rollback.accorvin
+- opf06-rollback.anishasthana
+- opf06-rollback.codificat
+- opf06-rollback.crobby
+- opf06-rollback.hemajv
+- opf06-rollback.humairak
+- opf06-rollback.lavlas
+- opf06-rollback.rimolive
+- opf06-rollback.tumido
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.okd-team
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.LorbusChris
+- opf06-rollback.aleskandro
+- opf06-rollback.cgwalters
+- opf06-rollback.cheesesashimi
+- opf06-rollback.dmueller2001
+- opf06-rollback.lmzuccarelli
+- opf06-rollback.sandrobonazzola
+- opf06-rollback.sherine-k
+- opf06-rollback.travier
+- opf06-rollback.vrutkovs
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.okd-wg
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.GeoEducator
+- opf06-rollback.JaimeMagiera
+- opf06-rollback.LorbusChris
+- opf06-rollback.aleskandro
+- opf06-rollback.bdlink
+- opf06-rollback.binnes
+- opf06-rollback.cgwalters
+- opf06-rollback.cheesesashimi
+- opf06-rollback.dmueller2001
+- opf06-rollback.lmzuccarelli
+- opf06-rollback.sandrobonazzola
+- opf06-rollback.sherine-k
+- opf06-rollback.travier
+- opf06-rollback.vrutkovs
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.open-aiops
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.davidohana
+- opf06-rollback.drbwa
+- opf06-rollback.eranra
+- opf06-rollback.ronensc
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.4n4nd
+- opf06-rollback.HumairAK
+- opf06-rollback.SamoKopecky
+- opf06-rollback.accorvin
+- opf06-rollback.anishasthana
+- opf06-rollback.codificat
+- opf06-rollback.durandom
+- opf06-rollback.goern
+- opf06-rollback.harshad16
+- opf06-rollback.hemajv
+- opf06-rollback.humairak
+- opf06-rollback.ipolonsk
+- opf06-rollback.martinpovolny
+- opf06-rollback.maulikjs
+- opf06-rollback.mimotej
+- opf06-rollback.pacospace
+- opf06-rollback.schwesig
+- opf06-rollback.tumido
+- opf06-rollback.vpavlin
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.opf-alerting
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.mubariskhan96
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.osc
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.Gregory-Pereira
+- opf06-rollback.HumairAK
+- opf06-rollback.caldeirav
+- opf06-rollback.erikerlandson
+- opf06-rollback.guimou
+- opf06-rollback.humairak
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.osc-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.HumairAK
+- opf06-rollback.MightyNerdEric
+- opf06-rollback.erikerlandson
+- opf06-rollback.humairak
+- opf06-rollback.redmikhail
+- opf06-rollback.rynofinn
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.peribolos-as-a-service
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.durandom
+- opf06-rollback.harshad16
+- opf06-rollback.tumido
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.prometheus-ai
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.AdiY10
+- opf06-rollback.Ofir-Shechtman
+- opf06-rollback.adiy10
+- opf06-rollback.benlugasi
+- opf06-rollback.guyelf
+- opf06-rollback.moradnir
+- opf06-rollback.ofir-shechtman
+- opf06-rollback.raz-mon
+- opf06-rollback.sirandreww
+- opf06-rollback.teresafarah
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.prometheus-anomaly-detector
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.4n4nd
+- opf06-rollback.hemajv
+- opf06-rollback.nb-qbits
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.psse-research
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.jeremychoi
+- opf06-rollback.jpweiser
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.pulp
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.chambridge
+- opf06-rollback.fao89
+- opf06-rollback.gerrod3
+- opf06-rollback.git-hyagi
+- opf06-rollback.ipanova
+- opf06-rollback.mikedep333
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.quarkus
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.gastaldi
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.ray
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.erikerlandson
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.ray-bu
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.Oscarzhangzxj
+- opf06-rollback.hmyi
+- opf06-rollback.mosayyebzadeh
+- opf06-rollback.mtoslalibu
+- opf06-rollback.saadullah01
+- opf06-rollback.sumatra-dhimoyee
+- opf06-rollback.syedmohdqasim
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.redhat-cto-team
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.fabrizio8
+- opf06-rollback.hpdempsey
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.redhat-impact
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.metaversed
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.rekor
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.bobcallaway
+- opf06-rollback.font
+- opf06-rollback.lukehinds
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.rh-curator-eval
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.tzumainn
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.rh-dus
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.DanielFroehlich
+- opf06-rollback.danielfroehlich
+- opf06-rollback.joschro
+- opf06-rollback.koep
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.sa-dach
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.rbo
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.scsaol
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.SuJingyu111
+- opf06-rollback.jliagouris
+- opf06-rollback.pechora
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.sdap-mslsp
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.ngachung
+- opf06-rollback.tloubrieu-jpl
+- opf06-rollback.wphyojpl
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.seldon-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.suppathak
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.seraph
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.SamoKopecky
+- opf06-rollback.mimotej
+- opf06-rollback.samokepecky
+- opf06-rollback.schwesig
+- opf06-rollback.tumido
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.sigstore
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.lukehinds
+- opf06-rollback.mbestavros
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.sostrades
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.sostrades-cedricq-garrido
+- opf06-rollback.sostrades-dpeltre
+- opf06-rollback.sostrades-mariemorere
+- opf06-rollback.sostrades-matthieu-meaux
+- opf06-rollback.sostrades-pjbarjhoux
+- opf06-rollback.sostrades-radouanbouadel
+- opf06-rollback.sostrades-tchevalier
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.sre
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.4n4nd
+- opf06-rollback.DanNiESh
+- opf06-rollback.Gregory-Pereira
+- opf06-rollback.HumairAK
+- opf06-rollback.SamoKopecky
+- opf06-rollback.bryanmontalvan
+- opf06-rollback.carlosGimeno
+- opf06-rollback.carlosgimeno
+- opf06-rollback.cooktheryan
+- opf06-rollback.daniesh
+- opf06-rollback.durandom
+- opf06-rollback.dystewart
+- opf06-rollback.fridex
+- opf06-rollback.gregory-pereira
+- opf06-rollback.harshad16
+- opf06-rollback.humairak
+- opf06-rollback.jacobarcarola
+- opf06-rollback.margarethaley
+- opf06-rollback.mimotej
+- opf06-rollback.mubariskhan96
+- opf06-rollback.ravitejamanepalli
+- opf06-rollback.rbo
+- opf06-rollback.schwesig
+- opf06-rollback.suppathak
+- opf06-rollback.tumido
+- opf06-rollback.tzumainn
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.stackrox-admin
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.traytorous
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.superset-admins
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.suppathak
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.superset-user
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.Shreyanand
+- opf06-rollback.aakankshaduggal
+- opf06-rollback.antter
+- opf06-rollback.chauhankaranraj
+- opf06-rollback.codificat
+- opf06-rollback.gagansk
+- opf06-rollback.leihchen
+- opf06-rollback.oindrillac
+- opf06-rollback.schwesig
+- opf06-rollback.shreyanand
+- opf06-rollback.skanthed
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.team-pixel
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.Kounex
+- opf06-rollback.PixelJonas
+- opf06-rollback.kounex
+- opf06-rollback.marcoklaassen
+- opf06-rollback.pixeljonas
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.thoth
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.Gkrumbach07
+- opf06-rollback.Gregory-Pereira
+- opf06-rollback.KPostOffice
+- opf06-rollback.VannTen
+- opf06-rollback.codificat
+- opf06-rollback.gkrumbach07
+- opf06-rollback.goern
+- opf06-rollback.gregory-pereira
+- opf06-rollback.harshad16
+- opf06-rollback.kpostoffice
+- opf06-rollback.mayaCostantini
+- opf06-rollback.mayacostantini
+- opf06-rollback.xtuchyna
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.thoth-devops
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.Gregory-Pereira
+- opf06-rollback.KPostOffice
+- opf06-rollback.VannTen
+- opf06-rollback.codificat
+- opf06-rollback.goern
+- opf06-rollback.gregory-pereira
+- opf06-rollback.harshad16
+- opf06-rollback.kpostoffice
+- opf06-rollback.mayaCostantini
+- opf06-rollback.mayacostantini
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.tremor-demo
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.GaryPWhite
+- opf06-rollback.darach
+- opf06-rollback.drowe
+- opf06-rollback.garypwhite
+- opf06-rollback.hgies
+- opf06-rollback.jdhtml
+- opf06-rollback.lelia
+- opf06-rollback.mfelsche
+- opf06-rollback.natalisucks
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.ttm-as-a-service
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.Gkrumbach07
+- opf06-rollback.KPostOffice
+- opf06-rollback.goern
+- opf06-rollback.harshad16
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.uky-redhat
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.phpHavok
+- opf06-rollback.phphavok
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.varangian
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.KPostOffice
+- opf06-rollback.kpostoffice
+- opf06-rollback.sahilsuneja1
+- opf06-rollback.saurabhpujar
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.wildfly
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.jmesnil
+- opf06-rollback.kabir
+- opf06-rollback.maeste
+---
+apiVersion: user.openshift.io/v1
+kind: Group
+metadata:
+  name: opf06-rollback.workshops
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+users:
+- opf06-rollback.harshad16
+- opf06-rollback.martinpovolny
+- opf06-rollback.pacospace
+- opf06-rollback.tumido
+- opf06-rollback.vpavlin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+  namespace: opf06-rollback-opf-monitoring
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - services
+  - endpoints
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - configmaps
+  verbs:
+  - get
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+  namespace: opf06-rollback-acm
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+  namespace: opf06-rollback-acme-operator
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+  namespace: opf06-rollback-external-secrets-operator
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+  namespace: opf06-rollback-idp-auth-primary
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+  namespace: opf06-rollback-idp-mgmt-config
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+  namespace: opf06-rollback-open-cluster-management-observability
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+  namespace: opf06-rollback-openshift-cnv
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+  namespace: opf06-rollback-openshift-logging
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+  namespace: opf06-rollback-openshift-storage
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+  namespace: opf06-rollback-opf-alertreceiver
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-odh
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+  namespace: opf06-rollback-opf-monitoring
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.odh-admin
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+  namespace: opf06-rollback-opf-monitoring
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-view-data-science
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+  namespace: opf06-rollback-opf-monitoring
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.view
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.data-science
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prometheus-monitoring
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+  namespace: opf06-rollback-opf-monitoring
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prometheus-monitoring
+subjects:
+- kind: ServiceAccount
+  name: prometheus-k8s
+  namespace: opf06-rollback-opf-monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+  namespace: opf06-rollback-service-catalog-k8s-plugin
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.operate-first
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: namespace-admin-operate-first
+  labels:
+    sara.test/exp: '1'
+    sara.test/scenario: opf06-rollback
+  namespace: opf06-rollback-vault
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: sara-builtin.admin
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: opf06-rollback.operate-first

@@ -1,0 +1,12 @@
+prefix False plans 30 applied 60 allowed 0 queries 230 mismatched plans 0
+through_writes_ms median, nearest-rank p95 8.36628050001309 21.76405000000159
+through_probes_ms median, nearest-rank p95 17.243624000002455 31.80792900002416
+exact False plans 30 applied 30 allowed 0 queries 230 mismatched plans 0
+through_writes_ms median, nearest-rank p95 5.242901499741492 11.636969999926805
+through_probes_ms median, nearest-rank p95 15.69567100000313 32.71086299992021
+prefix True plans 30 applied 30 allowed 230 queries 230 mismatched plans 0
+through_writes_ms median, nearest-rank p95 4.712532499979716 9.898766999867803
+through_probes_ms median, nearest-rank p95 12.874222000164082 19.04486600005839
+exact True plans 30 applied 0 allowed 0 queries 230 mismatched plans 0
+through_writes_ms median, nearest-rank p95 0.44028050001543306 0.7801609999660286
+through_probes_ms median, nearest-rank p95 10.280559999728212 16.04155599989099

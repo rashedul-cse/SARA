@@ -1,0 +1,24 @@
+version v1.31.0
+decisions 446
+t1 start 4 allowed 1 mismatch first/late 0 0
+role-first intermediate 40 allowed 10 mismatch first/late 0 0
+role-first complete 40 allowed 10 mismatch first/late 0 0
+role-first reset 40 allowed 10 mismatch first/late 0 0
+binding-first intermediate 40 allowed 10 mismatch first/late 0 0
+binding-first complete 40 allowed 10 mismatch first/late 0 0
+binding-first reset 40 allowed 10 mismatch first/late 0 0
+t4 start 2 allowed 1 mismatch first/late 0 0
+t4 rejected 20 allowed 10 mismatch first/late 0 0
+t3 start 2 allowed 0 mismatch first/late 0 0
+t3 add 20 allowed 10 mismatch first/late 10 0
+t3 remove 20 allowed 0 mismatch first/late 10 0
+historical current 46 allowed 0 mismatch first/late 0 0
+historical omitted-role 46 allowed 46 mismatch first/late 0 0
+historical backup 46 allowed 0 mismatch first/late 0 0
+add median,max 3.6471804999109736 10.34602899994752
+remove median,max 3.2116119999727744 4.36233400000674
+write status Counter({200: 102, 201: 29, 422: 10})
+role-first median,max API write time 1.724176000038824 2.9282680000051187
+binding-first median,max API write time 1.6662970000425048 4.657118000068294
+t4 median,max API write time 1.7972790000158057 2.511015999971278
+historical median,max API write time 2.057790999970166 8.13606599990635

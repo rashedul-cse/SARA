@@ -1,0 +1,10 @@
+gap_months,strategy,runs,cluster_pairs,univ_unsafe,final_unsafe,reverted
+1,final_only_update,640,128,0.0016,0.0,0.982
+1,naive_update,640,128,0.0266,0.025,1.0
+1,sara_update,640,128,0.0,0.0,0.9818
+3,final_only_update,660,132,0.0076,0.0,0.9755
+3,naive_update,660,132,0.0485,0.0409,1.0
+3,sara_update,660,132,0.0,0.0,0.9742
+6,final_only_update,535,107,0.0056,0.0,0.9776
+6,naive_update,535,107,0.114,0.1103,1.0
+6,sara_update,535,107,0.0,0.0,0.9769

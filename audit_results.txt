@@ -1,0 +1,18 @@
+1 months | pairs 171 clusters 11 median membership changes 11
+stale_atoms pairs 38 dates 17 clusters 10
+emergent_atoms pairs 6 dates 6 clusters 4
+emergent_user_atoms pairs 5 dates 5 clusters 4
+Any emergence (%), full and leave-one-cluster-out extremes 3.509 2.667 4.082
+3 months | pairs 149 clusters 11 median membership changes 56
+stale_atoms pairs 59 dates 20 clusters 10
+emergent_atoms pairs 17 dates 11 clusters 5
+emergent_user_atoms pairs 14 dates 8 clusters 5
+Any emergence (%), full and leave-one-cluster-out extremes 11.409 8.462 12.977
+6 months | pairs 116 clusters 11 median membership changes 130.0
+stale_atoms pairs 59 dates 19 clusters 10
+emergent_atoms pairs 29 dates 15 clusters 7
+emergent_user_atoms pairs 28 dates 14 clusters 7
+Any emergence (%), full and leave-one-cluster-out extremes 25.0 18.0 29.897
+Greedy rollback 1 months | compatible count at four decimals 1 of 640
+Greedy rollback 3 months | compatible count at four decimals 5 of 660
+Greedy rollback 6 months | compatible count at four decimals 3 of 535

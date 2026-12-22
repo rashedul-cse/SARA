@@ -1,0 +1,26 @@
+month,clusters,dir_objects,union_objects,in_dir_not_in_any_cluster,in_clusters_not_in_dir,same_key_other_version,key_differs_between_clusters,per_cluster_objects
+2021-06-01,3,104,256,32,184,0,0,moc__curator:4 moc__infra:40 moc__zero:249
+2021-07-01,4,120,278,41,199,0,0,emea__rick:36 moc__curator:4 moc__infra:51 moc__zero:271
+2021-08-01,4,122,286,40,204,1,1,emea__rick:47 moc__curator:5 moc__infra:61 moc__zero:278
+2021-09-01,7,128,302,42,216,2,2,emea__devconfus2021:87 emea__rick:57 moc__curator:3 moc__infra:63 moc__smaug:46 moc__zero:282 osc__osc-cl1:23
+2021-10-01,8,142,316,43,217,3,2,emea__balrog:74 emea__demo:45 emea__rick:70 moc__curator:3 moc__infra:64 moc__smaug:141 moc__zero:281 osc__osc-cl1:25
+2021-11-01,8,167,330,57,220,4,3,emea__balrog:79 emea__demo:51 emea__rick:76 moc__curator:3 moc__infra:62 moc__smaug:202 moc__zero:275 osc__osc-cl1:29
+2021-12-01,8,182,352,63,233,4,3,emea__balrog:83 emea__demo:54 emea__rick:80 moc__curator:4 moc__infra:68 moc__smaug:230 moc__zero:271 osc__osc-cl1:30
+2022-01-01,8,185,357,63,235,4,3,emea__balrog:83 emea__demo:54 emea__rick:80 moc__curator:4 moc__infra:68 moc__smaug:235 moc__zero:271 osc__osc-cl1:30
+2022-02-01,8,189,280,88,179,4,3,emea__balrog:85 emea__demo:56 emea__morty:59 emea__rick:82 moc__curator:4 moc__infra:70 moc__smaug:241 osc__osc-cl1:30
+2022-03-01,9,205,301,92,188,4,3,emea__balrog:89 emea__demo:59 emea__morty:64 emea__rick:85 moc__curator:4 moc__infra:77 moc__smaug:258 osc__osc-cl1:30 osc__osc-cl2:20
+2022-04-01,9,230,323,102,195,5,4,emea__balrog:105 emea__demo:74 emea__morty:87 emea__rick:95 moc__curator:4 moc__infra:97 moc__smaug:273 osc__osc-cl1:37 osc__osc-cl2:35
+2022-05-01,9,244,355,104,215,6,4,emea__balrog:109 emea__demo:78 emea__morty:99 emea__rick:99 moc__curator:4 moc__infra:103 moc__smaug:287 osc__osc-cl1:55 osc__osc-cl2:43
+2022-06-01,9,247,365,104,222,7,4,emea__balrog:112 emea__demo:79 emea__morty:103 emea__rick:102 moc__curator:6 moc__infra:107 moc__smaug:297 osc__osc-cl1:57 osc__osc-cl2:45
+2022-07-01,9,267,396,109,238,9,5,emea__balrog:118 emea__demo:85 emea__morty:109 emea__rick:108 moc__curator:6 moc__infra:113 moc__smaug:322 osc__osc-cl1:63 osc__osc-cl2:52
+2022-08-01,8,288,409,119,240,11,5,emea__balrog:120 emea__demo:87 emea__morty:111 moc__curator:6 moc__infra:115 moc__smaug:334 osc__osc-cl1:64 osc__osc-cl2:69
+2022-09-01,9,299,424,124,249,12,6,emea__balrog:125 emea__demo:92 emea__jerry:90 emea__morty:119 moc__curator:6 moc__infra:114 moc__smaug:344 osc__osc-cl1:71 osc__osc-cl2:76
+2022-10-01,7,311,416,133,238,11,6,emea__demo:100 emea__jerry:100 moc__curator:9 moc__infra:123 moc__smaug:357 osc__osc-cl1:80 osc__osc-cl2:79
+2022-11-01,7,323,430,137,244,10,6,emea__demo:106 emea__jerry:106 moc__curator:9 moc__infra:131 moc__smaug:369 osc__osc-cl1:81 osc__osc-cl2:79
+2022-12-01,7,332,442,140,250,10,6,emea__demo:109 emea__jerry:111 moc__curator:9 moc__infra:135 moc__smaug:380 osc__osc-cl1:81 osc__osc-cl2:79
+2023-01-01,7,336,447,141,252,10,6,emea__demo:109 emea__jerry:112 moc__curator:10 moc__infra:136 moc__smaug:385 osc__osc-cl1:82 osc__osc-cl2:79
+2023-02-01,7,342,456,144,258,10,6,emea__demo:112 emea__jerry:115 moc__curator:10 moc__infra:139 moc__smaug:394 osc__osc-cl1:82 osc__osc-cl2:79
+2023-03-01,7,346,459,146,259,10,6,emea__demo:113 emea__jerry:116 moc__curator:10 moc__infra:140 moc__smaug:395 osc__osc-cl1:81 osc__osc-cl2:82
+2023-04-01,7,307,408,131,232,10,7,emea__demo:100 emea__jerry:103 moc__curator:10 moc__infra:127 moc__smaug:346 osc__osc-cl1:81 osc__osc-cl2:75
+2023-05-01,7,307,408,131,232,10,7,emea__demo:100 emea__jerry:103 moc__curator:10 moc__infra:127 moc__smaug:346 osc__osc-cl1:81 osc__osc-cl2:75
+2023-06-01,7,303,397,131,225,10,7,emea__demo:96 emea__jerry:99 moc__curator:10 moc__infra:123 moc__smaug:335 osc__osc-cl1:81 osc__osc-cl2:75

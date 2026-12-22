@@ -1,0 +1,26 @@
+objects greedy wins 7 total units 7 wins % and CI [0.73 0.21 1.35]
+objects aware wins 7 total units 7 wins % and CI [0.73 0.21 1.35]
+permissions greedy wins 87 total units 3981 wins % and CI [ 9.06  6.15 12.19]
+permissions aware wins 12 total units 444 wins % and CI [1.25 0.42 2.29]
+services greedy wins 182 total units 207 wins % and CI [18.96 15.31 22.71]
+services aware wins 0 total units 0 wins % and CI [0. 0. 0.]
+exclusions [43, 17, 9]
+witnesses 10 pairs 6
+draws containing states with 11 / 6 grants [3, 7]
+first and later disagreements 446 20 0
+latency trials and decision sets
+                 queries  expected  allowed
+method omission                            
+exact  0             230         0        0
+       1             230         0        0
+prefix 0             230         0        0
+       1             230       230      230
+rejected method
+PATCH    5
+PUT      5
+dtype: int64
+full-size medians method
+exact         73.289888
+prefix       109.453712
+universal     62.819258
+Name: ms, dtype: float64

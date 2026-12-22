@@ -1,0 +1,10 @@
+9016f6048ff9827ef58934e98f28a8026634c10b4e6fcc1df49451038a23a9aa  kube-apiserver
+9cf02d0ebf704ffdc727d0ad02e64bc5621f8013c4034b568bf7c939fe150490  kube-controller-manager
+eff6ac621d41711085d0f38fab17d8fa3705f6326c3ff11301a1f5a71fc94edd  etcd-v3.5.17-linux-amd64.tar.gz
+701e3c4bfa14e4c520d481fdf7131f902531bfc002cb5062dcf31263a09c70c9  kustomize_v4.5.7_linux_amd64.tar.gz
+
+# Revision 4 environment
+b72c0c764c797e6b2cfd6d417abdad7b25d4fbc9f8475edeb44c8dd598999b76  envtest-v1.31.0-linux-amd64.tar.gz (controller-tools release; contains kube-apiserver above)
+748f407d14f96f561da6a648ff0a082d865f839f43f5558715dcb3b0610eeea9  kube-controller-manager (built from kubernetes v1.31.0 source, go1.24.7, -trimpath; not the release binary)
+eff6ac621d41711085d0f38fab17d8fa3705f6326c3ff11301a1f5a71fc94edd  etcd-v3.5.17-linux-amd64.tar.gz
+701e3c4bfa14e4c520d481fdf7131f902531bfc002cb5062dcf31263a09c70c9  kustomize_v4.5.7_linux_amd64.tar.gz

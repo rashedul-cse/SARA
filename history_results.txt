@@ -1,0 +1,19 @@
+0
+50
+100
+150
+200
+250
+300
+350
+400
+1 n 640 greedy unsafe 2 pairs 1 unchecked 15 filter unsafe 0
+total sizes [2125, 2112, 2110, 2110]
+Counter({'moc__smaug/2022-07-01/2022-08-01': 2})
+3 n 660 greedy unsafe 3 pairs 3 unchecked 30 filter unsafe 0
+total sizes [4120, 4093, 4090, 4090]
+Counter({'moc__smaug/2022-07-01/2022-10-01': 1, 'moc__smaug/2022-08-01/2022-11-01': 1, 'moc__smaug/2022-09-01/2022-12-01': 1})
+6 n 535 greedy unsafe 5 pairs 2 unchecked 68 filter unsafe 0
+total sizes [4110, 4044, 4039, 4039]
+Counter({'moc__smaug/2022-08-01/2023-02-01': 3, 'moc__smaug/2022-09-01/2023-03-01': 2})
+empty selectors 0

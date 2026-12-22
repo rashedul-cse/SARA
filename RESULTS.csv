@@ -1,0 +1,70 @@
+item,label,status,command,file,sha256
+Table 3: exposure to cached versions; silent cached versions (Section 5.3),tab:history,regenerable,"python r4_offline.py history,silent",results_r4/history_runs.csv,5583180f030ee624fac423ae76014f3fa7d9073d73090feb38809fa6f25be92c
+Table 3: exposure to cached versions; silent cached versions (Section 5.3),tab:history,regenerable,"python r4_offline.py history,silent",results_r4/history_summary.csv,6bd1302be59bd47b8e5b1100542a29e0b91a38996cff59cbf7726200b37ba068
+Table 3: exposure to cached versions; silent cached versions (Section 5.3),tab:history,regenerable,"python r4_offline.py history,silent",results_r4/silent_runs.csv,9eb74cfac9b9c15fcdbf25b5ae4252b85745f6290cf3cc07fab290fe2baeb897
+Table 3: exposure to cached versions; silent cached versions (Section 5.3),tab:history,regenerable,"python r4_offline.py history,silent",results_r4/silent_summary.csv,2d148f10b015effe5df71a8fda44c6ea70197c18998e757e5e7c9ccef2736ea8
+Table 5: Operate First mixtures,tab:opfirst-closure,regenerable,python history.py && python create_series.py,per_cluster_closure.csv,d1c991e50972aed4a0bc15bba686acf26a7f7d7a412577e4d3b50d3dd15a0ba8
+Table 5: Operate First mixtures,tab:opfirst-closure,regenerable,python history.py && python create_series.py,eligibility.csv,73b7592cefa0d828fb4abf42b4e85a59f0fd24f59d24a787f474be2e6217914e
+Table 5: Operate First mixtures,tab:opfirst-closure,regenerable,python history.py && python create_series.py,history_traces.jsonl,4d0b13fed068a325a478d53f0621dc65b770be8b2630e80f50eaa266871589a9
+Table 5: Operate First mixtures,tab:opfirst-closure,regenerable,python history.py && python create_series.py,create_series.csv,73d59d88739cbf21cfe053c8fd5f8d7edaa56f21bf0eaf8d56825b327a959494
+"Tables 7-9, Figure 2: synthetic loss, feasibility, sensitivity",tab:synthetic,regenerable,python r4_offline.py tables,results_r4/tables_runs.csv,432bf414406c4a27c848b6e01521551d3d22ff6c0bed2225deb786ef3b3a974e
+"Tables 7-9, Figure 2: synthetic loss, feasibility, sensitivity",tab:synthetic,regenerable,python r4_offline.py tables,results_r4/tables_summary.csv,ea5d5a551b730f9337ce4b1d2a26706e94921106625ae1b11756758d965e5786
+"Tables 7-9, Figure 2: synthetic loss, feasibility, sensitivity",tab:synthetic,regenerable,python r4_offline.py tables,results_r4/tables_feasibility_effect.csv,9dffbd14fc9d45bc289add30025747a085c53972eba6cfb04d6b6d6d15dea37e
+"Tables 7-9, Figure 2: synthetic loss, feasibility, sensitivity",tab:synthetic,regenerable,python r4_offline.py tables,fig_synthetic.pdf,01e27bc713f4a62a041e17b5a280670aa4ff058c70a081f855e10aac99785f34
+Table 10: Operate First restores (seeded),tab:opfirst,regenerable,python r4_opf_restore.py,results_r4/opf_restore_runs.csv,4c50fb2d9a2c1944e6e7a18eee45c91d81715048196ed1c5d8a529ee3f664318
+Table 10: Operate First restores (seeded),tab:opfirst,regenerable,python r4_opf_restore.py,results_r4/opf_restore_summary.csv,c0ab9194e09ce0ec3aeef45d82ce18de8fab98a4d3ddfec915d1433ec7937312
+"Figure 3(b) solid bars, Supplementary Tables S6-S7: Operate First replay, bootstrap, structure",tab:opfboot,regenerable,python r4_history.py bootstrap && python r4_history.py structure,results_r4/opf_bootstrap.csv,b7672df5259e8bee3779b48b3935daae78dcf44508eec18edda1d07bba549452
+"Figure 3(b) solid bars, Supplementary Tables S6-S7: Operate First replay, bootstrap, structure",tab:opfboot,regenerable,python r4_history.py bootstrap && python r4_history.py structure,results_r4/opf_rollback_counts.csv,faa38a14c91b5d71e0a693f0f008e7e4b41df6c1a5ee02ac3406ebb2c2079898
+"Figure 3(b) solid bars, Supplementary Tables S6-S7: Operate First replay, bootstrap, structure",tab:opfboot,regenerable,python r4_history.py bootstrap && python r4_history.py structure,results_r4/opf_structure_clusters.csv,0b2b133629eb65e8ece80c19fdc35013e20393a4d9e67b97fa7053da2cf9c032
+"Figure 3(b) solid bars, Supplementary Tables S6-S7: Operate First replay, bootstrap, structure",tab:opfboot,regenerable,python r4_history.py bootstrap && python r4_history.py structure,results_r4/opf_structure_pairs.csv,f9ee83f15be000fcf8253acb28ddf8cd8525470b40068cf3f8f1232dd818d16c
+"Figure 3(b) solid bars, Supplementary Tables S6-S7: Operate First replay, bootstrap, structure",tab:opfboot,regenerable,python r4_history.py bootstrap && python r4_history.py structure,results_r4/rebuild_log_r4.csv,17bd79c634063393616cebe92efc892597985f2b739206f9e636aaa3044acf80
+Table 11: failure models,tab:risk,regenerable,python r4_offline.py failures,results_r4/failures_runs.csv,56df606abe6d3784c93a9bcda9c686921586a463135725b3d9ceba3e81e569d4
+Table 11: failure models,tab:risk,regenerable,python r4_offline.py failures,results_r4/failures_summary.csv,0882c446ef431808ccab3bb45adb22d7edc5e57a73e6b9ad64217d3fb59fd67c
+"Table 12, Corollary 2 hazards: phased recovery",tab:phased,regenerable,"python r4_offline.py phased,hazards",results_r4/phased_runs.csv,eeed9b7f84ca927656607b503910e8def5666d4facb5b5f3a33e089f02fedd66
+"Table 12, Corollary 2 hazards: phased recovery",tab:phased,regenerable,"python r4_offline.py phased,hazards",results_r4/phased_summary.csv,d30370036744d6b3d0e0d9d0a81d51e4eb9d4edcfe6947859433c3ccbdacb484
+"Table 12, Corollary 2 hazards: phased recovery",tab:phased,regenerable,"python r4_offline.py phased,hazards",results_r4/phased_rollback.csv,4f356870bb5424e6b21196516187e871f7f8c2b4aadb2348c5c5a495835890e0
+"Table 12, Corollary 2 hazards: phased recovery",tab:phased,regenerable,"python r4_offline.py phased,hazards",results_r4/phased_rollback_summary.csv,28b5e6b123ce7da10fe37bfc25dd9d0725bc6d762c59422af8a04e6d2ed1c132
+"Table 12, Corollary 2 hazards: phased recovery",tab:phased,regenerable,"python r4_offline.py phased,hazards",results_r4/hazards_runs.csv,17a44027bd4e2b63022dfc631cf7341eebb1e7d0ceede997fbfa12b42496ebd9
+"Table 12, Corollary 2 hazards: phased recovery",tab:phased,regenerable,"python r4_offline.py phased,hazards",results_r4/hazards_summary.csv,d18bdcd1ae1c1ae3e82d3113ab628b62a1eae82fcd982f6d8c8af017b7309518
+Figure 4: planning cost,fig:scaling,regenerable,python r4_offline.py scale,results_r4/scale_runs.csv,81269db2890d6b4c3a933b00e0de42516e11a527ab9d46f42b7f8e1df965c5f2
+Figure 4: planning cost,fig:scaling,regenerable,python r4_offline.py scale,results_r4/scale_summary.csv,d4fb24260f30ee7590afe4bb90b16b205576c2e2c1f761da2a0f34a3092e0cea
+Figure 4: planning cost,fig:scaling,regenerable,python r4_offline.py scale,fig_scaling.pdf,9d7186a8baf043b1289dfdadfc36641b0e2c753f2095e92e41c3d5514ae8902e
+Table 13: exact versus greedy under API feasibility,tab:universal,regenerable,python r5_universal.py,results_r4/universal_feasible/loss_plans.csv,398f96d1d81b4e14de16d7fd5ef510594051c6fae604914980cea88fb1ed9298
+Table 13: exact versus greedy under API feasibility,tab:universal,regenerable,python r5_universal.py,results_r4/universal_feasible/summary.txt,18a53b6c7c87236612401830ab8ed7a48dca6699f197fbfea9efafdf59c536bf
+Table 14: when exact selection helps,tab:factorial,regenerable,python r4_offline.py factorial,results_r4/factorial_runs.csv,c43c4980ea768cc2506fbc82845ca460bb220a0c4c27442c5f0891a9ea60fa13
+Table 14: when exact selection helps,tab:factorial,regenerable,python r4_offline.py factorial,results_r4/factorial_summary.csv,1a61884a917ef17d2bc4660fa2eda397ef4bd5f99461c21be5165d79e4f8477f
+Table 14: when exact selection helps,tab:factorial,regenerable,python r4_offline.py factorial,results_r4/factorial_density.csv,5bff37bae2b19e85201d0c08e1547c3f8bf984bd61848005078588368eadd0ad
+Table 15: representation of permissions,tab:canon,regenerable,python r4_offline.py canonical2,results_r4/canonical2_runs.csv,e29279a938074d091c37c3ee28e6163a5d7a42ad10558b49e4c8e05e002786d9
+Table 15: representation of permissions,tab:canon,regenerable,python r4_offline.py canonical2,results_r4/canonical2_summary.csv,b396e857f621af22c3b5b0d801357f451c988f65a09a6aff56839332a49e580c
+Table 16: policy errors,tab:policyerr,regenerable,python r4_offline.py policy,results_r4/policy_runs.csv,7f9629362394ebf5428924ba38127cf39b4ab0c4f154b2ea68916965fa2e0a45
+Table 16: policy errors,tab:policyerr,regenerable,python r4_offline.py policy,results_r4/policy_summary.csv,0475eb37f1968328912a8437ab7ce7f7c1c50a60c362ab0b6b0adebc7e236dd0
+Supplementary Table S3: preliminary direct-API checks,tab:live,regenerable (timing varies),python live.py /path/to/binaries,live_decisions.csv,c99fe3662a110034cc3854acceb9ed23f18d5fab73fa951bfc6ab0282c88d2da
+Supplementary Table S3: preliminary direct-API checks,tab:live,regenerable (timing varies),python live.py /path/to/binaries,live_writes.csv,41c29de6a25650dda80372088ef3f8de35568b53b73e6294298580da5a2bb016
+Supplementary Table S3: preliminary direct-API checks,tab:live,regenerable (timing varies),python live.py /path/to/binaries,live_settling.csv,00b45fee0a7c8e3a77a489013dc7def4cdf4c89c5f9b7461be77d76e1ca5058b
+Supplementary Table S3: preliminary direct-API checks,tab:live,regenerable (timing varies),python live.py /path/to/binaries,live_results.txt,a98c18f87db04d242a7819c51347715e955a240d85a4fa21472222e09062a25d
+"Table 17, Supplementary Table S8: Velero-compatible API harness",tab:live4,regenerable (timing varies),python live_r4.py /path/to/binaries && python summarise_r4_live.py,live4_runs.csv,c7852adbb57dcc655c8c6bc746d976c6e7ab0ac8d27b9c614d769234fa069368
+"Table 17, Supplementary Table S8: Velero-compatible API harness",tab:live4,regenerable (timing varies),python live_r4.py /path/to/binaries && python summarise_r4_live.py,live4_writes.csv,423ab9721d25f94c5216c5b4668a43ae28af47c8f636599bb3ee6e5fa7da193a
+"Table 17, Supplementary Table S8: Velero-compatible API harness",tab:live4,regenerable (timing varies),python live_r4.py /path/to/binaries && python summarise_r4_live.py,live4_fixtures.csv,47aa0e28e0c004e77368328cbdd847cd016182f627403ee8f94152a12f2e60b8
+"Table 17, Supplementary Table S8: Velero-compatible API harness",tab:live4,regenerable (timing varies),python live_r4.py /path/to/binaries && python summarise_r4_live.py,live4_faults.csv,a91910179a75deeeb4e09ae35c542658dad2cfce51d0d16d78e5b7fd01e0ddd5
+"Table 17, Supplementary Table S8: Velero-compatible API harness",tab:live4,regenerable (timing varies),python live_r4.py /path/to/binaries && python summarise_r4_live.py,live4_resurrected.csv,9822f5e25bff173920bbd8fc420a0163a478fb9934f74f444500dcf7f35b628d
+"Table 17, Supplementary Table S8: Velero-compatible API harness",tab:live4,regenerable (timing varies),python live_r4.py /path/to/binaries && python summarise_r4_live.py,results_r4/live_numbers.json,f6d5b8f1252e732a405000694b9d920f276115534e638091c93b6bacc736f0af
+"Table 17, Supplementary Table S8: Velero-compatible API harness",tab:live4,regenerable (timing varies),python live_r4.py /path/to/binaries && python summarise_r4_live.py,release_checksums.txt,410c4c8fdd3d5fbdbfd91462a5b1b1d61f28499eb3eb048740c94e99b4cb2c28
+Table bodies of all regenerable tables,-,regenerable,python gen_tex.py tex,tex/scale_numbers.txt,d303312e54a288f7280093d5d215d481cc6d7f123b54c5d421b028b45fc507e3
+Table bodies of all regenerable tables,-,regenerable,python gen_tex.py tex,tex/tab5.tex,fd5602f954dbb1ba1c2f46abd9d9c1277e009301d19f53b988fa0e65c5833e89
+Table bodies of all regenerable tables,-,regenerable,python gen_tex.py tex,tex/tab6.tex,ef5b962c9b69a617ce34863a82304ad50efb50ca488ae51dc9a6c4d97547163f
+Table bodies of all regenerable tables,-,regenerable,python gen_tex.py tex,tex/tabcanon.tex,cd95ce2185ecfc8e40571a4fc3e877ceda343ac1a18233a37cf8fdff401211b8
+Table bodies of all regenerable tables,-,regenerable,python gen_tex.py tex,tex/tabcanon2.tex,e7018ef55704092f44aa02efff72bdf852b80d6c2d76be3308a2b4dc47198c6a
+Table bodies of all regenerable tables,-,regenerable,python gen_tex.py tex,tex/tabcoverage.tex,392e4fe065cf9e210c5581921eabf4619ea5adf05fff8155d0ec38a03cf17782
+Table bodies of all regenerable tables,-,regenerable,python gen_tex.py tex,tex/tabfactorial.tex,df41366774c2ebf1364b03ca8443b7fc6849ef35db4335e7335d7691c3dd5991
+Table bodies of all regenerable tables,-,regenerable,python gen_tex.py tex,tex/tabfeas.tex,7f8e9fe2da67cf99cdac9d9d4919fcfb3d5463c194c80c1f3ac3bba568c3e737
+Table bodies of all regenerable tables,-,regenerable,python gen_tex.py tex,tex/tabhistory.tex,fa1d76a88dae593101ec321801ab6749e818794f265448f50cb217075fcca56e
+Table bodies of all regenerable tables,-,regenerable,python gen_tex.py tex,tex/tablive4.tex,4f208ab0d3639674acc51fbb948be77faff5d1781b9f1563b7ce4bef1868aa38
+Table bodies of all regenerable tables,-,regenerable,python gen_tex.py tex,tex/tabopfboot.tex,71a145b26bd36695e8d14730cbb8fa46d258398703475d2b623ccefc6876d9d2
+Table bodies of all regenerable tables,-,regenerable,python gen_tex.py tex,tex/tabopfrestore.tex,fcd9367ff7095f5b6740be53668264bb182ae06170f9b0efdd0d5326ef7095fd
+Table bodies of all regenerable tables,-,regenerable,python gen_tex.py tex,tex/tabopfstruct.tex,cc9aa2fb64dbb88178120370cef481931dbecee4d89b79d9c87c9fe7d98bad55
+Table bodies of all regenerable tables,-,regenerable,python gen_tex.py tex,tex/tabphased.tex,9842517b26bd86b109087ef15388dc6c6ab4159e0cbffc5b594bcc2d99f7ee3b
+Table bodies of all regenerable tables,-,regenerable,python gen_tex.py tex,tex/tabpolicy.tex,777726dd98b69acb80df3a398706331d34186ccdd9aa91ac8f20c59cf5f238ae
+Table bodies of all regenerable tables,-,regenerable,python gen_tex.py tex,tex/tabrisk.tex,4b2c39da535f4be64d75c46d290b70bb29cfd7450619f6f31a02cc4e76be3498
+"Figure 3(a), Figure 3(b) hatched bars, Supplementary Table S2: original rollback and restore series",fig:overwrite,retained,python plot_r4.py (plots the stored aggregates),supplementary_summary_ci.csv,382735c2605db1ff88c36965c57ca3dcddf59d814162242baedda14b2deb6bb4
+"Figure 3(a), Figure 3(b) hatched bars, Supplementary Table S2: original rollback and restore series",fig:overwrite,retained,python plot_r4.py (plots the stored aggregates),fig_overwrite.pdf,0f42e161af94927b938c71e4f72e44f27db2066eed66e53dc11fe66f799e6978
+"Supplementary Figure S1, Table S1: vendor series (exploratory)",tab:corpus,retained,python plot.py (plots the stored aggregates),supplementary_summary_ci.csv,382735c2605db1ff88c36965c57ca3dcddf59d814162242baedda14b2deb6bb4

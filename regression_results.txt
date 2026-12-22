@@ -1,0 +1,4 @@
+Selector checks passed. Empty selectors in supplied scenario manifests 0
+7 requested, retained 116 98
+30 requested, retained 417 307
+90 requested, retained 912 564
